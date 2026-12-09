@@ -21,3 +21,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+
+# Local machine-specific prompt overrides
+contexts/local.md

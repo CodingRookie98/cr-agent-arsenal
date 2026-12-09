@@ -2,9 +2,9 @@
 
 > **文档控制信息**
 > - **文档标识**: HOW-INSTALL-SKILLS-2026
-> - **当前版本**: V1.0.2
+> - **当前版本**: V1.0.3
 > - **文档状态**: Active
-> - **生效日期**: 2026-11-22
+> - **生效日期**: 2026-12-09
 > - **文档所有者**: 核心架构组
 
 ---
@@ -13,6 +13,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V1.0.3** | 2026-12-09 | AI Agent | 王辉 | 随 `contexts/install.py` 升级为三层平台感知组装直写，同步 Gemini / Antigravity 目标路径为 `~/.gemini/config/GEMINI.md` |
 | **V1.0.2** | 2026-11-23 | AI Agent | 王辉 | 随 `ADR-0004` 退役 `agy-delegation-workflow`，期望安装技能数由 7 个同步为 6 个 |
 | **V1.0.1** | 2026-11-23 | AI Agent | 王辉 | 随 `ADR-0003` 退役 `spec-evolution`，期望安装技能数由 8 个同步为 7 个 |
 | **V1.0.0** | 2026-11-22 | DSH AI Agent | 王辉 | 初版：两种分发形态的选型与命令、验证与卸载 |
@@ -38,7 +39,7 @@ python3 contexts/install.py
 
 它会做两件事：
 
-1. 把 `contexts/AGENTS.md` 链接到各宿主的全局指令位置；
+1. 按三层平台感知组装全局提示词（通用层 `contexts/AGENTS.md` + 平台层 `contexts/platforms/<os>.md` + 可选已 `.gitignore` 的本机私有层 `contexts/local.md`）并**直写**到各宿主的全局指令位置（注意：修改 `contexts/` 下内容后需重新运行 `python3 contexts/install.py` 才会同步更新；可加 `--dry-run` 预览）；
 2. 把 `skills/<name>` 以**相对软连接**暴露到 `.agents/skills/<name>`。
 
 验证：
@@ -52,7 +53,7 @@ ls -l .agents/skills/ | head -5   # 期望是 -> ../../skills/xxx 的软连接
 | 宿主 | 落点 |
 | :--- | :--- |
 | OpenCode | `~/.config/opencode/AGENTS.md` |
-| Gemini / Antigravity | `~/.gemini/GEMINI.md` |
+| Gemini / Antigravity | `~/.gemini/config/GEMINI.md` |
 | Codex | `~/.codex/AGENTS.md` |
 | Hermes | `~/.hermes/SOUL.md` |
 | DSH | `~/.dsh/AGENTS.md` |

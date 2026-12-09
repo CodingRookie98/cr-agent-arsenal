@@ -24,8 +24,10 @@ cr-agent-arsenal/
 │   └── _shared/                # 跨技能共享策略与测试 (非技能包，无 SKILL.md)
 │
 ├── contexts/                   # 2.【上下文工程与系统基线】
-│   ├── AGENTS.md               # 统一的智能体运行规范基线与微内核路由
-│   └── install.py              # 一键建立系统全局符号链接 (Opencode/Gemini/Codex/Hermes/DSH)
+│   ├── AGENTS.md               # 统一的智能体运行规范基线（跨平台通用层）
+│   ├── platforms/              # 按操作系统隔离的平台补充层 (windows.md / linux.md)
+│   ├── local.md                # 可选本机私有覆盖层 (已 gitignore，不入库)
+│   └── install.py              # 三层平台感知组装与直写分发脚本 (OpenCode/Gemini/Codex/Hermes/DSH)
 │
 ├── tools/                      # 3.【智能体编排与运维工具链】
 │   └── skills-manager/         # 智能体技能批量包管理器
@@ -69,12 +71,22 @@ cr-agent-arsenal/
 
 ## 🧠 2. 上下文工程与基线分发 (Contexts)
 
-仓库提供全局统一的系统指令提示词 [`contexts/AGENTS.md`](./contexts/AGENTS.md)，并通过 [`contexts/install.py`](./contexts/install.py) 一键将配置链接到系统各智能体客户端：
+仓库通过 [`contexts/install.py`](./contexts/install.py) 执行**三层平台感知组装并直写**到系统各智能体客户端的全局指令文件：
+
+- **通用层** [`contexts/AGENTS.md`](./contexts/AGENTS.md)：跨平台共享的核心规范与微内核路由；
+- **平台层** `contexts/platforms/<os>.md`：按操作系统自动拼接的平台补充规范（`windows.md` / `linux.md`，如 `macos` 无对应文件则自动回退仅通用层）；
+- **本机层** `contexts/local.md`（可选，已加入 `.gitignore`）：存放本机私有路径或工具覆盖，不入库。
 
 ```bash
-# 执行上下文分发（AGENTS.md 全局链接 + 本仓库技能的本地软连接）
+# 执行三层上下文组装直写 + 本仓库技能本地软连接
 python3 contexts/install.py
+
+# 常用参数：预览不落盘 / 指定平台 / 忽略 local.md / 仅更新全局提示词
+python3 contexts/install.py --dry-run
+python3 contexts/install.py --platform linux --no-local --prompts-only
 ```
+
+> **注意**：提示词采用直写方式落盘（若旧目标为软连接会先解除再写入，避免覆盖源文件），修改 `contexts/` 下的内容后需重新运行 `python3 contexts/install.py` 生效。
 
 > **两种分发形态，不要混用**：
 > - **本仓库内开发**：`install.py` 以**相对软连接**把 `skills/<name>` 暴露到 `.agents/skills/<name>`，保证单一真相源——修改源目录即时生效，绝不产生副本漂移；
@@ -92,7 +104,7 @@ python3 contexts/install.py
 
 分发目标对应关系：
 - `~/.config/opencode/AGENTS.md` -> OpenCode 配置
-- `~/.gemini/GEMINI.md` -> Google Gemini / Antigravity 配置
+- `~/.gemini/config/GEMINI.md` -> Google Gemini / Antigravity 配置
 - `~/.codex/AGENTS.md` -> Codex 配置
 - `~/.hermes/SOUL.md` -> Hermes 配置
 - `~/.dsh/AGENTS.md` -> DSH 配置
