@@ -2,10 +2,13 @@
 # -*- coding: utf-8 -*-
 """Unit tests for scripts/doc-gates/check-all.py and check-golden-tasks.py."""
 
+import getpass
 import importlib.util
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 GATES_DIR = Path(__file__).resolve().parents[2] / "scripts" / "doc-gates"
@@ -72,16 +75,57 @@ def test_check_all_quiet_and_nonquiet_and_failures(tmp_path: Path) -> None:
     assert "失败" in res_missing.stdout
 
 
-def test_check_all_full_builds_four_commands() -> None:
+def _load_check_all():
     spec = importlib.util.spec_from_file_location("check_all", CHECK_ALL)
     mod = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
     spec.loader.exec_module(mod)
+    return mod
+
+
+def test_check_all_full_builds_four_commands() -> None:
+    mod = _load_check_all()
 
     checks = mod._build_checks("python3", "docs", full=True)
     assert [c[0] for c in checks] == ["断链", "健康体检", "可回答性", "测试套件"]
     assert "--exclude" in checks[0][1] and "project/reviews" in checks[0][1]
     assert checks[3][1] == ["python3", "-m", "pytest", "skills/", "scripts/", "-q"]
+
+
+def test_build_pytest_env_returns_none_when_temp_accessible(tmp_path: Path, monkeypatch) -> None:
+    mod = _load_check_all()
+    monkeypatch.setattr(tempfile, "gettempdir", lambda: str(tmp_path))
+
+    assert mod._build_pytest_env(tmp_path) is None
+
+    probe_dir = tmp_path / f"pytest-of-{getpass.getuser()}"
+    probe_dir.mkdir()
+    assert mod._build_pytest_env(tmp_path) is None
+
+
+def test_build_pytest_env_falls_back_on_permission_error(tmp_path: Path, monkeypatch) -> None:
+    mod = _load_check_all()
+    monkeypatch.setattr(tempfile, "gettempdir", lambda: str(tmp_path))
+
+    probe_dir = tmp_path / f"pytest-of-{getpass.getuser()}"
+    probe_dir.mkdir()
+
+    real_listdir = os.listdir
+
+    def _deny_probe(path):
+        if Path(path) == probe_dir:
+            raise PermissionError("Access is denied")
+        return real_listdir(path)
+
+    monkeypatch.setattr(mod.os, "listdir", _deny_probe)
+
+    env = mod._build_pytest_env(tmp_path)
+    expected_tmp = tmp_path / ".pytest_cache" / "tmp"
+    assert expected_tmp.is_dir()
+    assert env is not None
+    assert env["TMP"] == str(expected_tmp)
+    assert env["TEMP"] == str(expected_tmp)
+    assert env["TMPDIR"] == str(expected_tmp)
 
 
 def test_golden_tasks_help_and_missing_root() -> None:

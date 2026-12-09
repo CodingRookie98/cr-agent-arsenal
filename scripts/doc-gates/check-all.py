@@ -15,18 +15,39 @@ check-all.py - 本仓文档治理门禁聚合器
 """
 
 import argparse
+import getpass
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parents[1]
 
 
-def _run(name: str, cmd: List[str], fix: str) -> Tuple[str, bool, str]:
+def _build_pytest_env(repo_root: Path = REPO_ROOT) -> Optional[Dict[str, str]]:
+    probe_dir = Path(tempfile.gettempdir()) / f"pytest-of-{getpass.getuser()}"
+    if probe_dir.exists():
+        try:
+            os.listdir(probe_dir)
+        except OSError:
+            fallback_dir = repo_root / ".pytest_cache" / "tmp"
+            fallback_dir.mkdir(parents=True, exist_ok=True)
+            env = os.environ.copy()
+            env["TMP"] = env["TEMP"] = env["TMPDIR"] = str(fallback_dir)
+            return env
+    return None
+
+
+def _run(
+    name: str, cmd: List[str], fix: str, env: Optional[Dict[str, str]] = None
+) -> Tuple[str, bool, str]:
     try:
-        proc = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=300)
+        proc = subprocess.run(
+            cmd, cwd=str(REPO_ROOT), env=env, capture_output=True, text=True, timeout=300
+        )
     except (OSError, subprocess.SubprocessError) as exc:
         return name, False, f"执行失败: {exc}"
     return name, proc.returncode == 0, (proc.stdout + proc.stderr).strip()
@@ -70,7 +91,8 @@ def main() -> int:
     checks = _build_checks(sys.executable, args.root, args.full)
     failures = []
     for name, cmd, fix in checks:
-        label, ok, output = _run(name, cmd, fix)
+        env = _build_pytest_env() if name == "测试套件" else None
+        label, ok, output = _run(name, cmd, fix, env=env)
         if ok:
             if not args.quiet:
                 print(f"✅ {label}")
