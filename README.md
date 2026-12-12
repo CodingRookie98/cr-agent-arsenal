@@ -32,7 +32,7 @@ cr-agent-arsenal/
 ├── tools/                      # 3.【智能体编排与运维工具链】
 │   └── skills-manager/         # 智能体技能批量包管理器
 │       ├── skills_manager.py   # 核心管理 CLI (支持 list/install/uninstall)
-│       └── collections/        # 技能集分类预设 (8 个：common / frontend / architecture / cr-agent-arsenal 等)
+│       └── collections/        # 技能集分类预设 (7 个：common / coding / frontend / cr-agent-arsenal 等)
 │
 ├── scripts/                    # 4.【本仓私有门禁与待办工具】(仅服务 cr-agent-arsenal)
 │   ├── doc-gates/              # 本仓三道文档门禁 (check-all.py / check-doc-health.py / check-golden-tasks.py)
@@ -116,10 +116,10 @@ python3 contexts/install.py --platform linux --no-local --prompts-only
 位于 [`tools/skills-manager/`](./tools/skills-manager/)，基于 `npx skills` 封装，提供分类技能集的批量查看与安装：
 
 ```bash
-# 查看默认基础技能清单 (默认预设 common.json：12 个来源组，含 56 条具名技能配置)
+# 查看默认基础技能清单 (默认预设 common.json：8 个来源组，含 24 条具名技能配置)
 python3 tools/skills-manager/skills_manager.py list
 
-# 查看指定预设 (frontend, architecture, superpowers 等)
+# 查看指定预设 (frontend, coding 等)
 python3 tools/skills-manager/skills_manager.py list -f frontend
 
 # 为指定智能体批量安装技能
@@ -129,7 +129,7 @@ python3 tools/skills-manager/skills_manager.py install -a opencode -f common
 python3 tools/skills-manager/skills_manager.py install -f cr-agent-arsenal -a antigravity -y
 ```
 
-> `-f` / `--file` 决定技能来源预设，缺省为 `common`；全部 8 个预设与用法见 [`tools/skills-manager/README.md`](./tools/skills-manager/README.md)，来源组收录判据见 [`docs/reference/rules/source-group-inclusion.md`](./docs/reference/rules/source-group-inclusion.md)。
+> `-f` / `--file` 决定技能来源预设，缺省为 `common`；全部 7 个预设与用法见 [`tools/skills-manager/README.md`](./tools/skills-manager/README.md)，来源组收录判据见 [`docs/reference/rules/source-group-inclusion.md`](./docs/reference/rules/source-group-inclusion.md)。
 
 ---
 

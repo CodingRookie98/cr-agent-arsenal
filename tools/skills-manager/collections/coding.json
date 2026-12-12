@@ -1,0 +1,94 @@
+{
+  "skills": [
+    {
+      "source": "https://github.com/obra/superpowers",
+      "mode": "all",
+      "names": [
+        "brainstorming",
+        "dispatching-parallel-agents",
+        "executing-plans",
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "test-driven-development",
+        "using-git-worktrees",
+        "using-superpowers",
+        "verification-before-completion",
+        "writing-plans",
+        "writing-skills"
+      ]
+    },
+    {
+      "source": "https://github.com/mattpocock/skills",
+      "mode": "all",
+      "names": [
+        "ask-matt",
+        "code-review",
+        "codebase-design",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "git-guardrails-claude-code",
+        "grill-me",
+        "grill-with-docs",
+        "grilling",
+        "handoff",
+        "implement",
+        "improve-codebase-architecture",
+        "migrate-to-shoehorn",
+        "prototype",
+        "research",
+        "resolving-merge-conflicts",
+        "scaffold-exercises",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "tdd",
+        "teach",
+        "to-questionnaire",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wait-what",
+        "wayfinder",
+        "wizard",
+        "writing-for-agents"
+      ]
+    },
+    {
+      "source": "https://github.com/siviter-xyz/dot-agent",
+      "mode": "names",
+      "names": [
+        "software-engineer"
+      ]
+    },
+    {
+      "source": "https://github.com/cursor/plugins",
+      "mode": "names",
+      "names": [
+        "thermo-nuclear-code-quality-review"
+      ]
+    },
+    {
+      "source": "https://github.com/github/awesome-copilot",
+      "mode": "names",
+      "names": [
+        "git-commit"
+      ]
+    },
+    {
+      "source": "https://github.com/wshobson/agents",
+      "mode": "names",
+      "names": [
+        "architecture-patterns"
+      ]
+    },
+    {
+      "source": "https://github.com/softaworks/agent-toolkit",
+      "mode": "names",
+      "names": [
+        "c4-architecture"
+      ]
+    }
+  ]
+}

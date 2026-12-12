@@ -46,7 +46,7 @@ npx --yes skills@latest add -y https://github.com/obra/superpowers --skill brain
 npx --yes skills@latest add -y https://github.com/mattpocock/skills --skill grilling --agent <agent> --full-depth
 ```
 
-> 本仓库工作区内可整组安装：`python3 tools/skills-manager/skills_manager.py install -f superpowers -a <agent>`。
+> 本仓库工作区内可整组安装：`python3 tools/skills-manager/skills_manager.py install -f coding -a <agent>`。
 
 ## 4. 内联最小规程（B / C 分支的替代物）
 

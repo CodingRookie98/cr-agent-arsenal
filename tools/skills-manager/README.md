@@ -11,8 +11,7 @@ skills-manager/
 │   ├── common.json              # 基础通用技能集 (默认)
 │   ├── cr-agent-arsenal.json      # 本仓库原创工业级核心技能集
 │   ├── frontend.json            # 前端研发与设计增强
-│   ├── architecture.json        # 架构与深层模块设计
-│   ├── superpowers.json         # 超能力核心基线
+│   ├── coding.json              # 通用编码工程与架构技能集
 │   ├── video_creation.json      # 视频与媒体创作
 │   ├── ppt.json                 # 演示文稿生成与转换 (frontend-slides / ppt-master)
 │   └── document-illustrator.json # 文档智能配图与风格插画生成
