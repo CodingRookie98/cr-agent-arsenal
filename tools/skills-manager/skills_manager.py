@@ -68,6 +68,14 @@ def load_skills_config(file_path):
             print(f"Error parsing {resolved_path}: {e}")
             sys.exit(1)
 
+def load_skills_configs(file_paths):
+    """按输入顺序加载多个技能 JSON 配置，并合并各自的 skills 列表。"""
+    merged_skills = []
+    for file_path in file_paths:
+        config = load_skills_config(file_path)
+        merged_skills.extend(config.get('skills', []))
+    return {"skills": merged_skills}
+
 def run_command(cmd, dry_run=False):
     """执行命令并打印输出。"""
     print(f"Executing: {cmd}")
@@ -249,7 +257,7 @@ def main():
 
     # list command
     list_parser = subparsers.add_parser('list', help="List configured skills and agents")
-    list_parser.add_argument('-f', '--file', default=SKILLS_JSON_PATH, help=f'Custom skills JSON file. Defaults to {SKILLS_JSON_PATH}')
+    list_parser.add_argument('-f', '--file', nargs='+', action='extend', default=None, help=f'One or more skills JSON preset files. Defaults to {SKILLS_JSON_PATH}')
 
     # install command
     install_parser = subparsers.add_parser('install', help="Install skills for agents")
@@ -261,7 +269,7 @@ def main():
     def add_parser_args(p):
         p.add_argument('-s', '--skill', help='Specific skill to process. If omitted, applies to ALL skills.')
         p.add_argument('-a', '--agent', required=True, help='Specific agent to apply to.')
-        p.add_argument('-f', '--file', default=SKILLS_JSON_PATH, help=f'Custom skills JSON file. Defaults to {SKILLS_JSON_PATH}')
+        p.add_argument('-f', '--file', nargs='+', action='extend', default=None, help=f'One or more skills JSON preset files. Defaults to {SKILLS_JSON_PATH}')
         p.add_argument('--dry-run', action='store_true', help='Print commands without executing them')
         p.add_argument('-y', '--yes', action='store_true', help='Automatic yes to prompts')
 
@@ -271,7 +279,8 @@ def main():
 
     args, remaining_args = parser.parse_known_args()
     args.remaining_args = remaining_args
-    config = load_skills_config(args.file)
+    # 未指定 -f 时回退到默认通用配置
+    config = load_skills_configs(args.file or [SKILLS_JSON_PATH])
 
     if args.action == 'list':
         list_config(config)

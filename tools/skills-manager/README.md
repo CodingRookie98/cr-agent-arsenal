@@ -24,6 +24,8 @@ skills-manager/
 
 ## 使用方法
 
+`-f/--file` 支持一次传入多个预设（如 `-f common coding` 或 `-f common -f coding`），多个配置会按输入顺序合并后统一处理。
+
 ### 1. 查看已配置技能
 ```bash
 # 查看默认通用技能配置 (collections/common.json)
@@ -34,6 +36,9 @@ python3 skills_manager.py list -f cr-agent-arsenal
 python3 skills_manager.py list -f frontend
 python3 skills_manager.py list -f ppt
 python3 skills_manager.py list -f document-illustrator
+
+# 同时查看多个预设 (多个配置会按输入顺序合并)
+python3 skills_manager.py list -f common coding
 ```
 
 ### 2. 为目标智能体批量安装技能
@@ -48,6 +53,9 @@ python3 skills_manager.py install -a opencode
 python3 skills_manager.py install -a opencode -f cr-agent-arsenal
 python3 skills_manager.py install -a opencode -f frontend
 python3 skills_manager.py install -a opencode -f ppt
+
+# 同时安装多个预设 (多个配置会按输入顺序合并，干跑测试)
+python3 skills_manager.py install -a opencode -f common coding --dry-run
 
 # 安装特定单个技能
 python3 skills_manager.py install -a opencode -s agent-browser
