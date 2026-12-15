@@ -1,0 +1,19 @@
+{
+  "skills": [
+    {
+      "source": "https://github.com/morluto/rea",
+      "mode": "all",
+      "names": []
+    },
+    {
+      "source": "https://github.com/zhaoxuya520/reverse-skill",
+      "mode": "all",
+      "names": []
+    },
+    {
+         "source": "https://github.com/kalil0321/reverse-api-engineer",
+         "mode": "all",
+         "names": []
+       }
+  ]
+}
