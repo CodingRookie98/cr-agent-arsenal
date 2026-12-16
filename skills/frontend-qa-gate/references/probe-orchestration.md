@@ -12,7 +12,14 @@
 | 多步 UI 操作、表单流与截图取证 | `agent-browser` | 导航、点击、键盘路径、视口调整与截图 |
 | CI 自动化回归与基线扫描 | `Playwright + @axe-core/playwright + Lighthouse CI` / `webapp-testing` | 可复现断言、axe 违规计数、体积与时序 JSON |
 
-**能力门控**：Tier 1 缺浏览器或测量能力时必须记 `unverified`（推导 `BLOCKED`），禁假装通过；Tier 2 无物理设备/读屏时记 `pending_human` 交人类签收，不阻断 Tier 1 `PASS`。
+**能力门控与并行采集**：Tier 1 缺浏览器或测量能力时必须记 `unverified`（推导 `BLOCKED`），禁假装通过；Tier 2 无物理设备/读屏时记 `pending_human` 交人类签收，不阻断 Tier 1 `PASS`。多视口截图、console/network 日志与 axe 扫描鼓励**并行采集**以压缩等待耗时。
+
+### Smoke vs Full 执行范围与校验参数
+
+| 范围 | 适用场景 | 断言采集与 `check-qa-report.py` 参数 |
+|---|---|---|
+| **Smoke（默认）** | 局部组件 / 常规 PR | 聚焦与改动直接相关的 **6–8 项核心断言**（如 `S1`/`S4`/`A3`/`V1`/`V2` 等）；`--require-verdict=PASS --min-assertions=4`（单域局部改动可加 `--no-domain-check`） |
+| **Full** | 整页交付 / 发版前 | 覆盖全部 Tier 1 23 项 + Tier 2 4 项 `pending_human`；`--require-verdict=PASS --min-assertions=23`（四核心域全覆盖） |
 
 ---
 

@@ -2,14 +2,15 @@
 
 > **文档控制信息**
 > - **文档标识**: SKILL-DES-DOC-GOVERNANCE-2026
-> - **当前版本**: V3.0.0 (Wave 2C 三刀切割：公共技能回归 Convention-First 轻内核，私有门禁与待办工具迁至仓库根 `scripts/`)
+> - **当前版本**: V3.1.0 (高自治 V3.1 校准：提炼三大务实核心支柱并明确 Diátaxis 尺度边界——仅作 0-to-1 与大型知识库推荐拓扑，不强加中小仓分类教条)
 > - **文档状态**: Active
 > - **设计所有者**: 王辉
 > - **设计架构师**: Antigravity AI Agent
 > - **创建日期**: 2026-09-10
-> - **生效日期**: 2026-11-24
+> - **生效日期**: 2026-12-16
 > - **参考基准**:
->   - [skills/doc-governance/SKILL.md](../../../skills/doc-governance/SKILL.md) —— 公共技能规程唯一入口（Convention-First 写作与联动规程 + `--exclude` 断链扫描）
+>   - [skills/doc-governance/SKILL.md](../../../skills/doc-governance/SKILL.md) —— 公共技能规程唯一入口（三大务实支柱、Convention-First 尺度原则与 `--exclude` 断链扫描）
+>   - [ADR-0006 高自治 V4.0 架构裁决](../decisions/0006-high-agency-skills-v4.md) —— V3.1 务实支柱与去教条化校准依据
 >   - [ADR-0005 物理切割公共技能与本仓私有门禁](../decisions/0005-split-doc-governance-public-vs-repo-local.md) —— V3.0 三刀公私分离架构裁决
 >   - [架构重构评估报告](../analysis/2026-11-23-doc-governance-architecture-evaluation.md) —— V2.x 598.6 KB 巨石体检与治理税实证
 >   - [Wave 2C 实施计划](../../project/plans/2026-11-24-wave2c-doc-governance-v3.md) —— V3.0 物理切割重构实施基线
@@ -20,6 +21,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V3.1.0** | 2026-12-16 | AI Agent | 核心架构组 | 高自治 V3.1 校准（[ADR-0006](../decisions/0006-high-agency-skills-v4.md)）：收束为三大务实核心支柱（契约随代码变更同步 / Append-Only MADR / 零断链自动化校验）；明确 Diátaxis 四象限为 0-to-1 与大型知识库推荐组织方式，拒绝在中小仓库为了分类纯洁将 1 页清晰文档硬拆 4 份 |
 | **V3.0.0** | 2026-11-24 | AI Agent | 王辉 | **Wave 2C 三刀切割（ADR-0005）**：移除 `代码锚点`/`复核于` 字段；公共技能瘦身为 Convention-First 轻内核 + 通用 `--exclude` 断链扫描；本仓私有门禁下沉 `scripts/doc-gates/`，Backlog 拆至 `scripts/backlog/`；退役 9 个高税/私有脚本与 `llms.txt`/`_llms/` |
 | **V1.5.0** | 2026-11-23 | DSH AI Agent | 王辉 | 治理轴扩展成文：补 `_llms/`、`AGENTS.md`、`plans/`、`reviews/`、形态 B backlog 与五条治理轴（已由 V3.0.0 重构分离） |
 | **V1.4.0** | 2026-11-22 | DSH AI Agent | 王辉 | 新增真值轴（RFC-0005）：控制头三字段与 `check-doc-drift.py` 五态判定（已于 V3.0.0 退役） |
@@ -36,13 +38,17 @@
 
 ---
 
-## 2. 理论源流与核心原则 (Theoretical Foundations)
+## 2. 理论源流、三大务实支柱与尺度边界 (Pragmatic Pillars & Scale Guidance)
 
-1. **Convention-First（先适配宿仓）**：公共技能进入新仓库时，先识别宿仓既有文档目录规范、静态检查工具（如 `lychee`、`markdownlint-cli2`、`vale`）与 Git 原生变更历史，拒绝强行覆盖或引入冗余仪式；
-2. **Diátaxis 四象限正交分类**：严格按读者即时心智划分 `tutorials/`（学习）、`how-to/`（任务步骤）、`reference/`（权威事实）、`explanation/`（原理解析），严禁单文档跨象限混写；
-3. **RFC → Diátaxis 两阶段演进**：高变动的探索期特性先在 `proposals/RFC-XXXX-*.md` 单文件自洽对齐（`Draft → In Review → Accepted`），定案后解构下沉至稳态 Diátaxis 目录，原 RFC 标注 `Implemented` 或 `Superseded` 防腐保留；
-4. **MADR 3.0 Append-Only 决策流**：重大架构权衡沉淀于 `explanation/decisions/NNNN-*.md`，不可原地篡改，演进采用新 ADR 显式 `Supersedes`；
-5. **变更影响面联动与零断链底线**：API/模型/规则/架构变更时同步评估关联文档，相对链接必须显式保留 `.md` 后缀，杜绝裸路由与失效绝对路径。
+V3.1 确立公共技能的**三大务实核心支柱**，让所有仓库都能以极低成本获得真实收益：
+
+1. **契约随代码变更同步（Change-Impact Sync）**：基于 `git diff --name-only` 联动更新受影响的 API/模型/规则契约与操作指引；
+2. **不可逆决策 Append-Only MADR 3.0**：重大架构权衡只追加不篡改，推翻旧决策须新建 `Supersedes` ADR；
+3. **零断链自动化校验（`check-doc-links.py`）**：优先运行宿仓既有检查器（`lychee`、`markdownlint-cli2`、`vale` 等），缺省时以自带零依赖扫描器核验路径与 `#anchor` 至 `Exit Code 0`。
+
+**Convention-First 与 Diátaxis 尺度边界**：
+* 进入既有仓库时，**先侦察并沿用宿仓既有目录、正文语言、工具链与 Git 原生历史**，不强加手写版本号或修订表；
+* **Diátaxis 四象限是 0-to-1 新建或大型知识库的推荐组织方式**（配合 RFC → 稳态文档结晶流转），而非中小仓库的学术纯洁性教条——**切勿为了分类纯洁，把一份清晰的 1 页文档硬拆成 4 个象限文件**。
 
 ---
 

@@ -1,4 +1,4 @@
-"""V2.0 surface contract, link safety, AST size guards, and anti-score tests for frontend-qa-gate."""
+"""V2.1 surface contract, link safety, AST size guards, and anti-score tests for frontend-qa-gate."""
 from __future__ import annotations
 
 import ast
@@ -158,3 +158,15 @@ def test_v2_anchors_ssot_dual_track_probes_routing_and_anti_score():
         if p.is_file() and "__pycache__" not in p.parts and "tests" not in p.parts:
             txt = p.read_text(encoding="utf-8")
             assert "/home/" not in txt and "/Users/" not in txt and "docs/" not in txt, f"boundary leak in {p.name}"
+
+
+def test_v21_smoke_and_full_execution_scopes():
+    skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    matrix = (SKILL_DIR / "references" / "acceptance-matrix.md").read_text(encoding="utf-8")
+    probe = (SKILL_DIR / "references" / "probe-orchestration.md").read_text(encoding="utf-8")
+
+    for name, text in (("SKILL.md", skill), ("acceptance-matrix.md", matrix), ("probe-orchestration.md", probe)):
+        assert "Smoke" in text and "Full" in text, f"{name} missing Smoke/Full scope"
+        assert "6–8" in text or "6-8" in text, f"{name} missing 6-8 core assertions guidance"
+        assert "--min-assertions=4" in text and "--no-domain-check" in text, f"{name} missing Smoke CLI flags"
+        assert "并行" in text, f"{name} missing parallel evidence collection guidance"

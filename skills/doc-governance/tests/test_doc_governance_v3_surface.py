@@ -1,4 +1,4 @@
-"""doc-governance V3.0 表面契约、围栏配对、断链与去私货防回流测试。"""
+"""doc-governance V3.1 表面契约、围栏配对、断链与去私货防回流测试。"""
 
 from __future__ import annotations
 
@@ -147,3 +147,18 @@ def test_no_retired_private_keywords_or_personal_info():
             assert not re.search(rf"(?<![A-Za-z0-9_-]){re.escape(ident)}(?![A-Za-z0-9_-])", text, re.I), (
                 f"{rel} 疑似含个人真名/用户名: {ident}"
             )
+
+
+def test_v31_pragmatic_pillars_and_slim_rfc():
+    skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    diataxis = (SKILL_DIR / "references" / "diataxis-standard.md").read_text(encoding="utf-8")
+    rfc = (SKILL_DIR / "references" / "rfc-crystallization-lifecycle.md").read_text(encoding="utf-8")
+
+    for token in ("Change-Impact Sync", "Append-Only MADR", "check-doc-links.py", "Convention-First"):
+        assert token in skill, f"SKILL.md missing pragmatic pillar/principle: {token}"
+    assert "0-to-1" in skill and "1 页文档" in skill
+    assert "0-to-1" in diataxis and "1 页文档" in diataxis
+    rfc_lines = len(rfc.splitlines())
+    assert 100 <= rfc_lines <= 135, f"rfc-crystallization-lifecycle.md line count out of slim budget: {rfc_lines}"
+    for anchor in ("验收口径", "术语表", "决策台账", "Implemented", "原位保留"):
+        assert anchor in rfc, f"rfc-crystallization-lifecycle.md missing anchor: {anchor}"

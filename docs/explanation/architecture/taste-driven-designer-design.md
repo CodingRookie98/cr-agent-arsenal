@@ -2,13 +2,13 @@
 
 > **文档控制信息**
 > - **文档标识**: SKILL-DES-TASTE-DRIVEN-DESIGNER-2026
-> - **当前版本**: V2.0.0 (V2.0 瘦身提纯：新增 D1 Persuade/Operate 表面模式分流、2026 10 大 AI Tells、5 列盲比记录表、纯标准库无偏种子脚本，五域运行时验收 SSOT 完整归位 `frontend-qa-gate`)
+> - **当前版本**: V2.1.0 (高自治 V2.1 升级：新增 Quick Polish 默认与 Art Direction 双工作流模式，将 `generate-seed.py` 定位为可选创意破冰脚本，降低日常 UI 打磨轮次税)
 > - **文档状态**: Active
-> - **生效日期**: 2026-11-24
+> - **生效日期**: 2026-12-16
 > - **文档所有者**: 核心架构组
 > - **技能入口**: [skills/taste-driven-designer/SKILL.md](../../../skills/taste-driven-designer/SKILL.md)
 > - **理论基准**: [《How to Turn Your AI into a World-Class Designer》](../../reference/articles/how-to-turn-your-ai-into-a-world-class-designer.md)（Anshu Chimala，REF-ART-AI-DESIGNER-2026）
-> - **评估与调研依据**: [架构重构评估报告](../analysis/2026-11-23-taste-driven-designer-architecture-evaluation.md) · [同类前沿调研报告](../analysis/2026-11-23-taste-driven-designer-peer-research.md) · [Wave 3 实施计划](../../project/plans/2026-11-24-wave3-frontend-skills-v2.md)
+> - **评估与调研依据**: [ADR-0006 高自治 V4.0 裁决](../decisions/0006-high-agency-skills-v4.md) · [架构重构评估报告](../analysis/2026-11-23-taste-driven-designer-architecture-evaluation.md) · [同类前沿调研报告](../analysis/2026-11-23-taste-driven-designer-peer-research.md) · [Wave 3 实施计划](../../project/plans/2026-11-24-wave3-frontend-skills-v2.md)
 > - **反模式与反证锚点**: [ai-tells-audit.md](../../../skills/taste-driven-designer/references/ai-tells-audit.md)、[critic-gate-counter-evidence.md](../../../skills/taste-driven-designer/tests/fixtures/critic-gate-counter-evidence.md)
 > - **产物验收接口**: `frontend-qa-gate`（五域运行时产物验收唯一真相源），本技能不重复实现
 
@@ -18,6 +18,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V2.1.0** | 2026-12-16 | AI Agent | 核心架构组 | 高自治 V2.1 升级（[ADR-0006](../decisions/0006-high-agency-skills-v4.md)）：确立 **Quick Polish（默认，直出 1 份方案 + 1–2 轮独立盲审 + 10 项 AI Tells 减法）** 与 **Art Direction（2–4 份简报 + 上限 5 轮盲比/4+1）**双模式工作流；将 `scripts/generate-seed.py` 调整为可选创意破冰工具而非每次必跑仪式 |
 | **V2.0.0** | 2026-11-24 | AI Agent | 核心架构组 | V2.0 瘦身提纯：D1 新增 `Persuade`/`Operate` 表面模式分流并合并种子流程至 `discover-phase.md`；D3 扩展 **2026 10 大 AI Tells**；D2 拆除 9 列账本与 `round-nonce` 官僚负担收敛为 **5 列评审记录表**（并入无截图降级与多模态能力门控）；移除冗余状态矩阵并将五域运行时断言 SSOT 归位 `frontend-qa-gate`；重铸纯标准库拒绝采样 `generate-seed.py`；退役冗余外壳并新建行为/表面测试套件 |
 | **V1.2.0** | 2026-11-23 | AI Agent | 核心架构组 | 修正 `ef7e325` 误覆写事故：恢复 V1.1.0 真实架构与 §8.1 三条显式偏离（D1–D3），纠偏「无自动化测试」失实表述并如实记录种子脚本与门禁契约测试套件；保留与 `frontend-qa-gate` 分工及证据三态说明；脚本引用升级至 `scripts/generate-seed.py` |
 | **V1.1.0** | 2026-09-21 | AI Agent | 核心架构组 | 依据实跑反证（E1–E6）将「Critic 绝对评分门禁」升级为三信号门禁（结构清单 + 盲比改进 + 人类签收），新增 §8.1 显式偏离登记与契约回归测试 |
@@ -44,11 +45,11 @@
 | :--- | :--- | :--- |
 | **AI 双钻模型**（Discover / Define / Deliver） | Anshu Chimala 重构版 | [SKILL.md](../../../skills/taste-driven-designer/SKILL.md) 三阶段路由，见 §3 |
 | **表面模式分流**（`Persuade` / `Operate`） | 2026 前沿实践（`pbakaus/impeccable`） | D1 前置判定页面意图：叙事说服型开启高张力发散，效率操作型锁定密度与克制，见 [discover-phase.md](../../../skills/taste-driven-designer/references/discover-phase.md) |
-| **String Seed of Thought (SSoT)** | Sakana AI 公开论文 | `scripts/generate-seed.py`（纯标准库 `argparse` + `secrets` + `hashlib.sha256` 拒绝采样无偏流），步骤已整合进 [discover-phase.md](../../../skills/taste-driven-designer/references/discover-phase.md)；口头「随机指令」明确判无效 |
+| **String Seed of Thought (SSoT，可选破冰)** | Sakana AI 公开论文 | `scripts/generate-seed.py`（纯标准库 `argparse` + `secrets` + `hashlib.sha256` 拒绝采样无偏流），步骤已整合进 [discover-phase.md](../../../skills/taste-driven-designer/references/discover-phase.md)；V2.1 定位为**可选创意破冰脚本**（趋同卡壳或 Art Direction 多方向发散时按需调用，Quick Polish 可跳过）；口头「随机指令」仍判无效 |
 | **分离式批判 (Separated Critic)** | 文章 Technique 3 + E1–E7 反证 | 全新上下文 + 只看产物的 5 列评审记录表闭环；签收权在人（三信号门禁），内置无截图降级与多模态门控，见 [critic-loop-protocol.md](../../../skills/taste-driven-designer/references/critic-loop-protocol.md) |
 | **2026 10 大 AI Tells 与残酷减法** | 文章 Technique 6/7/8 + 2026 代际审计 | [ai-tells-audit.md](../../../skills/taste-driven-designer/references/ai-tells-audit.md)（10 大反模式逐项过审 + 删除清单 + 文案黑名单） |
 
-**黄金公式**：`World-Class AI Design = 表面模式分流 + 外部随机种子 + 独立极简 Critic 闭环 + 能力门控多模态 + 2026 反 Slop 与残酷减法`。
+**黄金公式**：`World-Class AI Design = 清晰品味方向（+ 可选外部种子） + 独立极简 Critic 闭环 + 能力门控多模态 + 2026 反 Slop 与残酷减法`。
 
 ---
 
@@ -80,10 +81,10 @@ flowchart LR
     D1 --> D2 --> D3 --> QA["frontend-qa-gate<br/>五域运行时断言 SSOT"]
 ```
 
-**阶段门禁**：
-- **D1 出口**：已确定 `Persuade` / `Operate` 表面模式 + ≥2 份方向简报 + 用户选定方向；
-- **D2 出口**：三信号同时满足——Gate A 结构自审通过 + Gate B 盲比有改进（或全维度无法区分判定收敛）+ Gate C 人类签收（5 列评审记录表落盘，累计 ≤ 5 轮）；
-- **D3 出口**：2026 10 大 AI Tells 逐项过审 + 删除清单 + 文案黑名单清零 + 证据三态标注完整；完成后移交 `frontend-qa-gate` 执行五域运行时产物验收。
+**双模式与阶段门禁（V2.1.0）**：
+- **Quick Polish（默认）**：适用于应用 UI、局部重设计与组件/页面打磨。D1 确定 `Persuade`/`Operate` 后直出 **1 份**高辨识度方案（跳过多简报发散与强制种子脚本）→ D2 执行 **1–2 轮**独立视觉盲审快收敛 → D3 过 10 项 AI Tells 残酷减法与文案重写；
+- **Art Direction（完整双钻）**：适用于旗舰落地页、品牌重塑与 0-to-1 视觉定调。D1 产出 ≥2 份方向简报（按需用 `generate-seed.py` 注入外部熵破冰）并由用户选定方向 → D2 盲比 / 4+1 排序闭环（上限 5 轮）→ D3 残酷减法；
+- **统一出口**：D2 须同时满足三信号（Gate A 结构自审 + Gate B 盲比改进或收敛 + Gate C 人类签收）；D3 完成后移交 `frontend-qa-gate` 执行五域运行时产物验收。
 
 ---
 

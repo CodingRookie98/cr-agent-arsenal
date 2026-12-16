@@ -2,7 +2,9 @@
 
 > **提案元数据**
 > - **标识**: RFC-202610-REVIEW-ARCHIVE
-> - **当前状态**: Implemented
+> - **当前状态**: Superseded
+> - **文档状态**: Superseded
+> - **取代于**: ../explanation/decisions/0006-high-agency-skills-v4.md
 > - **发起人**: DSH AI Agent
 > - **设计所有者**: 核心架构组
 > - **当前版本**: V0.1.0
@@ -12,14 +14,15 @@
 
 > [!IMPORTANT]
 > **历史溯源备忘 (Archival Notice)**:
-> 本提案已于 2026-10-04 经四轮对抗审查（R1 → R2 → Delta R1 → Delta R2）取得 **Zero Blockers ✅ 准予交付**，并结晶下沉至系统生产基线。
-> - 权威技能规程请查阅: [../../skills/dual-round-review/SKILL.md](../../skills/dual-round-review/SKILL.md)（步骤 1.6 交付凭据归档）
-> - 权威治理语义请查阅: [../GOVERNANCE.md](../GOVERNANCE.md)（§4.1 交付凭据归档豁免）
-> - 核心架构决策请查阅: [../explanation/decisions/0001-review-evidence-archive-layer.md](../explanation/decisions/0001-review-evidence-archive-layer.md)
+> 本提案曾于 2026-10-04 经四轮对抗审查取得 **Zero Blockers ✅ 准予交付**，并已于 **2026-12-16 随 [ADR-0006](../explanation/decisions/0006-high-agency-skills-v4.md)（高自治 V4.0 重构）在公共 `dual-round-review` 技能契约中被正式取代**：V4.0 退役了强制正则解析、SHA256 哈希核验与入库全文归档门禁，回归轻量交付；历史 `docs/project/reviews/` 归档保持只读 Write-Once 原貌不变。
+> - 接替决策请查阅: [ADR-0006](../explanation/decisions/0006-high-agency-skills-v4.md)
+> - 权威技能规程请查阅: [../../skills/dual-round-review/SKILL.md](../../skills/dual-round-review/SKILL.md)
+> - 权威治理语义请查阅: [../GOVERNANCE.md](../GOVERNANCE.md)（§4.1 历史交付凭据归档豁免）
+> - 历史架构决策请查阅: [../explanation/decisions/0001-review-evidence-archive-layer.md](../explanation/decisions/0001-review-evidence-archive-layer.md)
 > - 审查凭据全文请查阅: [../project/reviews/2026-10-04-review-report-archive/README.md](../project/reviews/2026-10-04-review-report-archive/README.md)
 > - 遗留待办请查阅: [../project/backlog/index.md](../project/backlog/index.md)（BK-0001~BK-0010）
-> 本文件仅作为立项决策历史证据保留，**不再增量维护**。
-> - **目标版本/里程碑**: `dual-round-review` V2.1.0（审查报告归档契约）
+> 本文件仅作为立项决策历史证据原位保留，**不再增量维护**。
+> - **目标版本/里程碑**: `dual-round-review` V2.1.0（已由 V4.0.0 取代）
 
 > **文档控制信息**
 > - **需求方**: 王辉

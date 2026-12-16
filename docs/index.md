@@ -2,9 +2,9 @@
 
 > **文档控制信息**
 > - **文档标识**: CR-PUB-DOCS-INDEX-2026
-> - **当前版本**: V1.53.0 (执行 Wave 3：`taste-driven-designer` 与 `frontend-qa-gate` V2.0 瘦身、去正则与真实磁盘证据化升级)
+> - **当前版本**: V1.54.0 (高自治 V4.0 重构：ADR-0006、`dual-round-review`/`goal-loop` V4.0、`doc-governance` V3.1、`taste-driven-designer`/`frontend-qa-gate` V2.1 与 RFC-0001/0002 状态流转)
 > - **维护负责人**: 核心架构组
-> - **生效日期**: 2026-10-04
+> - **生效日期**: 2026-12-16
 
 ---
 
@@ -12,6 +12,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V1.54.0** | 2026-12-16 | AI Agent | 核心架构组 | **高自治 V4.0 重构（ADR-0006）**：更新 §2/§3 五项技能描述（`dual-round-review`/`goal-loop` V4.0、`doc-governance` V3.1、`taste-driven-designer`/`frontend-qa-gate` V2.1），流转 RFC-0001/0002 为 `Superseded`，并在 §4 补登 `ADR-0006` 与高自治 V4.0 实施计划 |
 | **V1.53.0** | 2026-11-24 | AI Agent | 王辉 | **Wave 3 前端双技能 V2.0 重构**：更新 §2/§3 `taste-driven-designer` V2.0 与 `frontend-qa-gate` V2.0 描述，并在 §4 补登 Wave 3 实施计划 |
 | **V1.52.0** | 2026-11-24 | AI Agent | 王辉 | **Wave 2C `doc-governance` V3.0 三刀切割（ADR-0005）**：移除 `llms.txt` 与 `_llms/` 机器地图入口，更新 §2/§3 `doc-governance` V3.0 与 §2.5 操作手册描述，流转 RFC-0003/0005/0006 为 `Superseded` 并在 §4 补登 ADR-0005 与 Wave 2C 实施计划 |
 | **V1.51.0** | 2026-11-24 | AI Agent | 王辉 | **Wave 2B `dual-round-review` V3.0 瘦身与现代化升级**：更新 §2/§3 `dual-round-review` 描述（退役 Artifact 支线、Scoped Delta 零缺陷免 R2、Untrusted Data 防注入与空结果优先），并在 §4 补登 Wave 2B 实施计划 |
@@ -25,7 +26,7 @@
 
 本项目为现代 AI 智能体（Claude Code / Antigravity / Cursor 等）研发与多智能体协作平台提供工业级可复用公共技能（Public Agent Skills）与工程规范体系。
 
-* 📋 **知识库治理标准**: [docs/GOVERNANCE.md](./GOVERNANCE.md)（V2.0.0）
+* 📋 **知识库治理标准**: [docs/GOVERNANCE.md](./GOVERNANCE.md)（V2.1.0）
 * 📦 **变更日志**: [docs/project/changelog.md](./project/changelog.md)（按交付单元聚合的可交付成果）
 * 🧭 **智能体路由规则**: [docs/AGENTS.md](./AGENTS.md)（读取顺序与硬约束，≤30 行）
 * 🔧 **本仓私有门禁与待办工具**: `scripts/doc-gates/`（三道文档门禁）· [scripts/backlog/README.md](../scripts/backlog/README.md)
@@ -38,11 +39,11 @@
 
 | 技能标识 | 核心定位与理论支柱 | 架构规格文档 |
 | :--- | :--- | :--- |
-| **`doc-governance`** | V3.0 Convention-First 轻内核与公私分离架构（ADR-0005）：公共技能仅保留 Diátaxis / RFC 结晶 / MADR / 变更联动规程与通用 `--exclude` 断链扫描器；私有门禁与待办管理分别下沉 `scripts/doc-gates/` 与 `scripts/backlog/` | [doc-governance-design.md](./explanation/architecture/doc-governance-design.md) |
-| **`goal-loop`** | V3.0 五主阶段（`Align → Plan → Execute → Verify → Close`）与三轨分流、事件驱动上下文工程、极薄文件指针交接、自适应测试分级裁定与双轮终审的工业级目标收敛循环 | [goal-loop-design.md](./explanation/architecture/goal-loop-design.md) |
-| **`dual-round-review`** | V3.0 红队第一性原理穿透 + 元架构师审判校准；支持 Full / Light / Scoped Delta（`delta-r1` 零缺陷免 R2）与能力档位分层、Untrusted Data 防注入、空结果优先、退役 0 用 Artifact 支线（吸收为通用非代码提示），保留 Write-Once 交付凭据归档与机械门禁 | [dual-round-review-design.md](./explanation/architecture/dual-round-review-design.md) |
-| **`taste-driven-designer`** | V2.0 源于 Anshu Chimala AI 双钻模型：D1 `Persuade`/`Operate` 表面模式分流 + 纯标准库外部种子 + 5 列极简盲比/4+1 Critic 闭环（内置无截图降级与多模态门控）+ 2026 10 大 AI Tells 与残酷减法，五域运行时验收 SSOT 归位 `frontend-qa-gate` | [taste-driven-designer-design.md](./explanation/architecture/taste-driven-designer-design.md) |
-| **`frontend-qa-gate`** | V2.0 双轨前端产物验收硬门禁：Tier 1 23 项自动化阻断（`D-R` 5 / `D-S` 8 / `D-A` 7 / `D-P` 3）+ Tier 2 4 项 `pending_human` 人工/真机签收 + 现代探针编排 + Fail-Closed 真实磁盘证据 JSON 门禁（`check-qa-report.py` Schema v2）+ 四类回流路由 | [frontend-qa-gate-design.md](./explanation/architecture/frontend-qa-gate-design.md) |
+| **`doc-governance`** | V3.1 Convention-First 轻内核与三大务实支柱（ADR-0005 / ADR-0006）：聚焦变更契约同步、Append-Only MADR 与通用 `--exclude` 断链扫描，明确 Diátaxis 仅作 0-to-1 与大库推荐拓扑；本仓私有门禁与待办管理下沉 `scripts/` | [doc-governance-design.md](./explanation/architecture/doc-governance-design.md) |
+| **`goal-loop`** | V4.0 高自治五主阶段（`Align → Plan → Execute → Verify → Close`）与三轨分流（抬升 Heavy 门槛、6 条不变量、垂直切片、自动宿主后端取消问卷、单计划真相源、两档能力路由、L0–L3 测试与 3-Tries 非阻塞熔断） | [goal-loop-design.md](./explanation/architecture/goal-loop-design.md) |
+| **`dual-round-review`** | V4.0 自适应隔离对抗审查（ADR-0006）：默认独立自证 R1（0 阻断直通）+ 争议 P0/P1 或高危 Full 条件触发 R2、Causal Scope 因果归属边界、Untrusted Data 防注入、空结果优先与零文书税轻量交付（退役正则/SHA256 强制归档链） | [dual-round-review-design.md](./explanation/architecture/dual-round-review-design.md) |
+| **`taste-driven-designer`** | V2.1 源于 Anshu Chimala AI 双钻模型：默认 Quick Polish（1 份方案 + 1–2 轮盲审）vs Art Direction 双模式、D1 `Persuade`/`Operate` 表面模式分流、可选纯标准库外部种子破冰、5 列极简盲比 Critic 与 2026 10 大 AI Tells 残酷减法 | [taste-driven-designer-design.md](./explanation/architecture/taste-driven-designer-design.md) |
+| **`frontend-qa-gate`** | V2.1 双范围（Smoke 默认 6–8 项并行采集 vs Full 23+4 发版全量）与双轨硬门禁：Tier 1 自动化阻断 + Tier 2 `pending_human` 人工/真机签收 + 现代探针编排 + Fail-Closed 真实磁盘证据 JSON 门禁（Schema v2）+ 四类回流路由 | [frontend-qa-gate-design.md](./explanation/architecture/frontend-qa-gate-design.md) |
 | **`clarification-protocol`** | V2.0.0 精简微技能：先读代码自查事实、术语先行、按「依赖强度 × 实现影响」筛问与 ≤5 题软预算、原地维护 4 列单表决策台账（已决项 / 已排除边界 / 默认假设）与出口三问内联自核（目标 / 边界 / 矛盾） | [clarification-protocol-design.md](./explanation/architecture/clarification-protocol-design.md) |
 | **Backlog 治理最佳实践** | 结合软件工程史（精益/看板/Shape Up）与 AI 上下文工程的 14 项待办治理法则 | [backlog-governance-best-practices.md](./explanation/analysis/backlog-governance-best-practices.md) |
 | **LLM-WIKI 社区实现调研** | 六条实现路线（规范纯文件 / 索引检索 / 仓库生成 / 知识图谱 / 检索即答案 / 确定性编译器）+ 十类工程难点（含 21× token、漂移检出盲区、lint 召回 ~50%）+ 十二维对照审计与 P0–P2 改造建议 | [llm-wiki-implementation-research.md](./explanation/analysis/llm-wiki-implementation-research.md) |
@@ -86,11 +87,11 @@
 
 | 技能名称 | 规程入口 | 核心能力描述 |
 | :--- | :--- | :--- |
-| **`doc-governance`** | [doc-governance 规程](../skills/doc-governance/SKILL.md) | Convention-First 文档工程与知识库治理 V3.0（Diátaxis 四象限、RFC 结晶、MADR 决策、变更联动矩阵与通用 `--exclude` 断链扫描器） |
-| **`goal-loop`** | [goal-loop 规程](../skills/goal-loop/SKILL.md) | 工业级端到端长任务目标实现循环 V3.0（五主阶段、三轨分流、事件驱动检查点、文件指针交接、自适应测试与 3-Tries 非阻塞熔断） |
-| **`dual-round-review`** | [dual-round-review 规程](../skills/dual-round-review/SKILL.md) | 对抗性双轮代码终审硬门禁 V3.0（红队穿透 + 元架构师审判）；支持 Full / Light / Scoped Delta 三模式、能力档位分层、Untrusted Data 防注入与空结果优先，保留 Write-Once 归档与机械门禁 |
-| **`taste-driven-designer`** | [taste-driven-designer 规程](../skills/taste-driven-designer/SKILL.md) | 品味驱动设计三阶段流程 V2.0（`Persuade`/`Operate` 表面模式、纯标准库 SSoT 种子、5 列极简盲比/4+1 Critic 闭环、2026 10 大 AI Tells 与残酷减法）；能力门控、宿主无关、可降级 |
-| **`frontend-qa-gate`** | [frontend-qa-gate 规程](../skills/frontend-qa-gate/SKILL.md) | 前端产物验收双轨硬门禁 V2.0（Tier 1 23 项自动化阻断 + Tier 2 4 项 `pending_human` 人工/真机签收、现代探针编排、Schema v2 真实磁盘证据 JSON 门禁与四类回流路由） |
+| **`doc-governance`** | [doc-governance 规程](../skills/doc-governance/SKILL.md) | Convention-First 文档工程与知识库治理 V3.1（三大务实支柱：变更契约同步 / Append-Only MADR / 零断链校验，不教条化 Diátaxis，内置通用 `--exclude` 断链扫描器） |
+| **`goal-loop`** | [goal-loop 规程](../skills/goal-loop/SKILL.md) | 高自治端到端长任务目标收敛循环 V4.0（五阶段、三轨分流、6 条工程不变量、垂直切片、自动宿主后端、单计划真相源、L0–L3 测试与 3-Tries 非阻塞熔断） |
+| **`dual-round-review`** | [dual-round-review 规程](../skills/dual-round-review/SKILL.md) | 自适应隔离对抗审查 V4.0（默认独立自证 R1 红队，0 阻断直通；争议 P0/P1 或高危 Full 条件触发 R2 元架构师）；Causal Scope 因果边界、Untrusted Data 防注入、空结果优先与零文书税轻量交付 |
+| **`taste-driven-designer`** | [taste-driven-designer 规程](../skills/taste-driven-designer/SKILL.md) | 品味驱动设计双模式流程 V2.1（默认 Quick Polish 1–2 轮快收敛 / Art Direction 完整发散、`Persuade`/`Operate` 表面模式、可选 SSoT 破冰种子、5 列盲比 Critic、2026 10 大 AI Tells 与残酷减法） |
+| **`frontend-qa-gate`** | [frontend-qa-gate 规程](../skills/frontend-qa-gate/SKILL.md) | 前端产物验收双范围双轨硬门禁 V2.1（默认 Smoke 6–8 项并行采集 / Full 23+4 发版全量；Tier 1 自动化阻断 + Tier 2 `pending_human` 签收、现代探针编排、Schema v2 真实磁盘证据 JSON 门禁） |
 | **`clarification-protocol`** | [clarification-protocol 规程](../skills/clarification-protocol/SKILL.md) | 需求澄清与收敛规程 V2.0.0（先自查事实、术语先行、按影响筛问与 ≤5 题软预算、4 列单表决策台账去重、出口三问内联自核）；由全局提示词 §4 一行指针按需唤起 |
 
 ---
@@ -107,9 +108,9 @@
 | **`frontend-qa-gate` V1.0** | 新建前端产物验收技能：SKILL.md + references + templates + 报告校验脚本 + 契约测试 + 设计书与全套注册；同步补强 taste Gate A 与 goal-loop P3.5 挂载点 | [2026-09-21-frontend-qa-gate.md](./project/plans/2026-09-21-frontend-qa-gate.md) |
 | **`frontend-qa-gate` 后续待办闭环** | 闭环交付遗留三项待办：「：无」声明变体误拒、跨技能相对链接断链自检、结论列 `N/A` 白名单（Maintenance-Patch 通道，已闭环） | [2026-09-21-qa-gate-followups.md](./project/plans/2026-09-21-qa-gate-followups.md) |
 | **Critic 门禁加固 V1.1** | 实跑反证驱动：绝对评分门禁换代三信号门禁，补版本回执/鉴别力自检/冲突仲裁/评审账本 | [2026-09-20-critic-gate-hardening.md](./project/plans/2026-09-20-critic-gate-hardening.md) |
-| **RFC-0001 审查报告归档契约** | 为 `dual-round-review` 引入交付凭据归档：报告全文逐字落盘至版本库归档根 + SHA256 指纹 + 机械门禁（**已实现**，状态 Implemented；审查归档见 `docs/project/reviews/2026-10-04-review-report-archive/`） | [RFC-0001-review-report-archive.md](./proposals/RFC-0001-review-report-archive.md) |
+| **RFC-0001 审查报告归档契约（已取代）** | 曾为 `dual-round-review` 引入入库全文归档 + SHA256 指纹 + 正则机械门禁（已于 2026-12-16 依据 `ADR-0006` 流转为 `Superseded`，公共技能回归轻量交付，历史 `docs/project/reviews/` 原貌只读保留） | [RFC-0001-review-report-archive.md](./proposals/RFC-0001-review-report-archive.md) |
 | **RFC-0003 目录级索引约定（已取代）** | 曾落地象限索引托管化与 `manage-doc-index.py` 自愈（已于 2026-11-24 依据 `ADR-0005` 流转为 `Superseded`，托管与脚手架脚本退役，象限索引回归按需人工维护，本文件原位保留） | [RFC-0003-quadrant-index-convention.md](./proposals/RFC-0003-quadrant-index-convention.md) |
-| **RFC-0002 子智能体直写契约** | 执行 RFC-0001 §7.3 A1 预留路径：子智能体直写报告至预授权路径（Write-Scope 单路径例外）+ 主智能体独立复算指纹 + 写入形态登记；含诚实边界（预授权是提示词契约而非沙箱强制）（**已实现**，状态 Implemented；审查归档见 `docs/project/reviews/2026-10-08-subagent-direct-write/`） | [RFC-0002-subagent-direct-write.md](./proposals/RFC-0002-subagent-direct-write.md) |
+| **RFC-0002 子智能体直写契约（已取代）** | 曾落地子智能体直写预授权路径 + 复算指纹 + 写入形态登记（已于 2026-12-16 依据 `ADR-0006` 流转为 `Superseded`，公共技能退役强制归档直写与哈希门禁，历史 `docs/project/reviews/` 原貌只读保留） | [RFC-0002-subagent-direct-write.md](./proposals/RFC-0002-subagent-direct-write.md) |
 | **RFC-0004 spec-evolution 演进回路（已退役）** | 曾新建 `spec-evolution` 技能并落地 C-01~C-10 采集/判定器（已于 2026-11-23 依据 ADR-0003 流转为 `Superseded`，技能下线，核心哨兵 C-01/C-05/C-07 下沉 `skills/_shared/tests/test_skill_surface_sentinels.py`） | [RFC-0004-spec-evolution.md](./proposals/RFC-0004-spec-evolution.md) |
 | **RFC-0005 文档真值轴（已取代）** | 曾落地控制头三字段与 `check-doc-drift.py` 漂移检测（已于 2026-11-24 依据 `ADR-0005` 流转为 `Superseded`，脚本与 `.doc-truth-baseline.json` 退役，原位保留；六轮审查归档 `2026-11-22-doc-truth-axis/`） | [RFC-0005-doc-truth-axis.md](./proposals/RFC-0005-doc-truth-axis.md) |
 | **RFC-0006 分层机器地图（已取代）** | 曾落地根 `llms.txt` 与 `_llms/` 生成器（已于 2026-11-24 依据 `ADR-0005` 流转为 `Superseded`，生成物与脚本退役，原位保留；审查归档 `2026-11-22-split-llms-map/`） | [RFC-0006-split-llms-map.md](./proposals/RFC-0006-split-llms-map.md) |
@@ -127,8 +128,8 @@
 | **文档体量度量换挡（RFC-0008）** | 字节 + 最长单行阻断、棘轮基线消化存量（**已完成**，审查并入 `2026-11-22-batch-gates/`） | [2026-11-22-doc-size-metric.md](./project/plans/2026-11-22-doc-size-metric.md) |
 | **文档状态机（RFC-0007）** | 三态状态机 + 未决冲突清单（**已完成**，归档 `2026-11-22-doc-status-machine/`） | [2026-11-22-doc-status-machine.md](./project/plans/2026-11-22-doc-status-machine.md) |
 | **项目待办清单 (Backlog)** | 形态 B 目录分片架构（active/ 与 archive/，由 `scripts/backlog/manage-backlog.py` 自动化治理；活跃/归档数量与编号以 `backlog/index.md` 动态仪表盘为准（禁止在本索引手写对账）；BK-0039「存量技能交付面债务」已按验收准则结项归档，残余 MID 债务登记于 BK-0041「存量技能交付面残余债务」（agy 设计书 / 两条 description 超建议值 / 测试文件超行限），`close` 未收敛卡片占位与 DoD 勾选的工具缺陷 BK-0042 已修复结项（提交 afdb4e5，V10 复核收口 8390df8；V11 更正记录见归档卡 §5 E-4/E-5），Write-Once 审查归档终审裁决契约失配登记于 BK-0043，提交信息取证据口径的反复更正登记于 BK-0044） | [index.md](./project/backlog/index.md) |
-| **ADR-0001 交付凭据归档层** | 审查凭据按「可否重建」分层：运行时状态留隐藏目录、交付凭据进版本库独立目录并对齐治理豁免语义（MADR 3.0；含四轮对抗审查证据） | [0001-review-evidence-archive-layer.md](./explanation/decisions/0001-review-evidence-archive-layer.md) |
-| **ADR-0002 子智能体直写通道** | 写盘权归还内容作者：消除转录失真、写盘与核验分离；显式登记三项代价（授权面由零扩大为单文件、路径预授权是提示词契约而非沙箱强制、写入形态声明不可机械验证）（MADR 3.0） | [0002-subagent-direct-write-channel.md](./explanation/decisions/0002-subagent-direct-write-channel.md) |
+| **ADR-0001 交付凭据归档层（已取代）** | 曾确立审查凭据入库归档层与机械门禁（已于 2026-12-16 由 [ADR-0006](./explanation/decisions/0006-high-agency-skills-v4.md) 取代，历史 `docs/project/reviews/` 原位只读保留；MADR 3.0，Superseded） | [0001-review-evidence-archive-layer.md](./explanation/decisions/0001-review-evidence-archive-layer.md) |
+| **ADR-0002 子智能体直写通道（已取代）** | 曾确立子智能体直写预授权路径与 SHA256 复算通道（已于 2026-12-16 由 [ADR-0006](./explanation/decisions/0006-high-agency-skills-v4.md) 取代，MADR 3.0，Superseded） | [0002-subagent-direct-write-channel.md](./explanation/decisions/0002-subagent-direct-write-channel.md) |
 | **ADR-0003 退役 `spec-evolution` 技能** | 停用不可跨仓复用、零真实触发且高维护成本的 `spec-evolution` 技能，将不可替代的 C-01 / C-05+YAML / C-07 硬护栏下沉为 `skills/_shared/tests/test_skill_surface_sentinels.py`（MADR 3.0） | [0003-retire-spec-evolution.md](./explanation/decisions/0003-retire-spec-evolution.md) |
 | **退役 `spec-evolution` 实施计划** | 方案 A（退技能、留哨兵）的落地计划、TDD 哨兵、注册面同步与文档状态流转记录 | [2026-11-23-retire-spec-evolution.md](./project/plans/2026-11-23-retire-spec-evolution.md) |
 | **Wave 0 止血修复计划** | Maintenance-Patch 通道：并行委派 W0-A/B/C 修复全仓现红测试、`_UNIT_RX` 17/17 失效、Markdown 链接解析、`--max-doc-bytes` 死参数、`reference/articles` 豁免、Park-Miller LCG 零状态及失实设计书 | [2026-11-23-wave0-skill-bugs-stabilization.md](./project/plans/2026-11-23-wave0-skill-bugs-stabilization.md) |
@@ -139,6 +140,8 @@
 | **ADR-0005 物理切割 `doc-governance` 公共技能与本仓私有文档门禁体系** | 执行「三刀切割」：公共技能回归 Convention-First 轻内核 + 通用 `--exclude` 断链扫描器；本仓私有门禁与待办管理分别下沉 `scripts/doc-gates/` 与 `scripts/backlog/`；退役低 ROI 仪式税（`trim-revision`/`check-doc-drift`/`llms.txt` 等），取代 RFC-0003/0005/0006（MADR 3.0，Accepted） | [0005-split-doc-governance-public-vs-repo-local.md](./explanation/decisions/0005-split-doc-governance-public-vs-repo-local.md) |
 | **Wave 2C `doc-governance` V3.0 重构计划** | Heavy Track：三路并行委派 W2C-1（公共技能瘦身与通用 `--exclude` 断链扫描器）、W2C-2（本仓私有 `scripts/doc-gates/`、`scripts/backlog/` 与 `.githooks/pre-commit`）、W2C-3（退役旧生成物、流转 RFC 状态并同步全仓治理与引导文档）（**已完成**：三轮独立对抗审查 R1 → R2 → Scoped Delta R1 零缺陷达成 Zero Blockers 准予交付，归档见 [wave2c-doc-governance-v3](./project/reviews/2026-11-24-wave2c-doc-governance-v3/README.md)） | [2026-11-24-wave2c-doc-governance-v3.md](./project/plans/2026-11-24-wave2c-doc-governance-v3.md) |
 | **Wave 3 前端双技能 V2.0 重构计划** | Heavy Track：三路并行委派 W3-1（`taste-driven-designer` V2.0：表面模式分流、2026 10 大 AI Tells、5 列盲比记录表与纯标准库无偏种子）、W3-2（`frontend-qa-gate` V2.0：双轨 23+4 门禁、现代探针编排与 Schema v2 真实磁盘证据 JSON 门禁）与 W3-3（跨技能 `goal-loop` 同步与仓级文档/设计书升级）（**已完成**：三轮独立对抗审查 R1 → R2 → Scoped Delta R1 零缺陷达成 Zero Blockers 准予交付，归档见 [wave3-frontend-skills-v2](./project/reviews/2026-11-24-wave3-frontend-skills-v2/README.md)） | [2026-11-24-wave3-frontend-skills-v2.md](./project/plans/2026-11-24-wave3-frontend-skills-v2.md) |
+| **ADR-0006 面向高能力模型的公共技能与协作规范高自治重构（V4.0）** | 面向高推理与原生并行工具时代解除 Crutch → Cage 仪式牢笼：`dual-round-review` V4.0（Adaptive R1→条件 R2、Causal Scope、退役 ~2,900 行正则/SHA256 归档官僚链并取代 RFC-0001/0002）、`goal-loop` V4.0（抬升 Heavy 门槛、6 条不变量、自动后端、单计划真相源）、`frontend-qa-gate`/`taste-driven-designer` V2.1、`doc-governance` V3.1 与两级 `AGENTS.md` 同步（MADR 3.0，Accepted） | [0006-high-agency-skills-v4.md](./explanation/decisions/0006-high-agency-skills-v4.md) |
+| **高自治 V4.0 重构实施计划** | Heavy Track：按垂直切片 S1（`dual-round-review` V4.0）、S2（`goal-loop` V4.0）、S3（`frontend-qa-gate`/`taste-driven-designer` V2.1 与 `doc-governance` V3.1）、S4（两级 `AGENTS.md`、ADR-0006、RFC-0001/0002 与 ADR-0001/0002 流转、断链修复与全域文档同步）推进高自治升级（**已完成**：独立 V4.0 R1 → Scoped Delta R1 终审 `Verdict: PASS` Zero Blockers） | [2026-12-16-high-agency-skills-v4.md](./project/plans/2026-12-16-high-agency-skills-v4.md) |
 | **全局提示词渐进披露重构** | `contexts/AGENTS.md` 129 → 97 行：压缩条件性条款、把澄清规程下沉为 `clarification-protocol` 技能、合并 §4 标题层级，并按用户裁决新增 root 防回流准入判据；依据社区/官方「root 只放每任务适用内容 + 指令预算」最佳实践（**已完成**：三批 + 收口交付，129 → 97 行 / 13316 → 10746 字节；Fast Path 文档重构，未挂对抗审查） | [2026-10-10-agents-md-progressive-disclosure.md](./project/plans/2026-10-10-agents-md-progressive-disclosure.md) |
 | **P2 批次六项 backlog 卡片闭环** | 闭环 BK-0003/BK-0004/BK-0020/BK-0033/BK-0034/BK-0040：稳定 ID 按基线逐轮配对与终审裁决唯一性、修订表头章节作用域、非 UTF-8 输出硬化、baseline 损坏显式失败、嵌套类型逃逸收口（**进行中**，Heavy Track；实施计划与验收口径见计划文档） | [2026-10-14-p2-six-backlog-items.md](./project/plans/2026-10-14-p2-six-backlog-items.md) |
 | **技能脚本 Python 统一化** | 8 个自建技能脚本改为**单一 Python 实现** + 同目录 `.sh` POSIX 兼容壳（形态 B，旧调用面零破坏）；9 套契约测试改为运行时无关（Windows 默认 `sys.executable`，POSIX 另验壳转发）；四注册面与技能内文档口径同步为 Python 主路径；Windows 侧以 uv 隔离环境取证（**进行中**，Heavy Track；实施计划与验收口径见计划文档） | [2026-10-19-skill-scripts-python-unification.md](./project/plans/2026-10-19-skill-scripts-python-unification.md) |

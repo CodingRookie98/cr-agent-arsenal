@@ -51,11 +51,11 @@
 | **核心细则** | [host-adapters.md](../../../skills/goal-loop/references/host-adapters.md) | 135 | 11,409 | 隔离红线与超期收口极有价值；但含虚构原语 `create_goal`，缺模型分层与 Rulings 纪律 |
 | **核心细则** | [context-engineering.md](../../../skills/goal-loop/references/context-engineering.md) | 101 | 7,672 | 检查点与写入分层合理，但机械「2-Action Rule」未落地且滞后于 Manus 二次演化 |
 | **核心细则** | [testing-decision-matrix.md](../../../skills/goal-loop/references/testing-decision-matrix.md) | 86 | 7,334 | **全场最高价值细则**（L0–L3 矩阵 + 影响面分析 + Mock 防逃逸红线），应重点保留 |
-| **核心细则** | [optional-skill-dependencies.md](../../../skills/goal-loop/references/optional-skill-dependencies.md) | 65 | 3,767 | 三分支无头安全降级清晰实用，体量克制 |
+| **核心细则** | `skills/goal-loop/references/optional-skill-dependencies.md`（V4.0 已退役） | 65 | 3,767 | 三分支无头安全降级清晰实用，体量克制 |
 | **核心细则** | [documentation-sync-matrix.md](../../../skills/goal-loop/references/documentation-sync-matrix.md) | 52 | 4,944 | **重度腐化**：通篇引用 `GOVERNANCE.md` 明令禁止的瀑布旧目录，与 `doc-governance` 重叠 |
 | **脚本代码** | `scripts/goal-state-tracker.py` + `scripts/goal-state-tracker.sh` | 370 | 13,068 | **高债僵尸代码**：365 行正则读写 Markdown，28 份真实业务计划 **0 次调用** |
 | **模板套件** | [goal-plan-template.md](../../../skills/goal-loop/templates/goal-plan-template.md) | 152 | 9,208 | 常用主模板，但需清理旧调研路径与 tracker 备注 |
-| **模板套件** | [atomic-task-template.md](../../../skills/goal-loop/templates/atomic-task-template.md) | 89 | 3,926 | 子任务 7 维契约 + 输出规约，实用但可与文件指针交接结合精简 |
+| **模板套件** | `skills/goal-loop/templates/atomic-task-template.md`（V4.0 已退役） | 89 | 3,926 | 子任务 7 维契约 + 输出规约，实用但可与文件指针交接结合精简 |
 | **模板套件** | `templates/research-spike-template.md` | 82 | 4,442 | **零使用僵尸模板**，且约定目录与 Diátaxis 冲突 |
 | **模板套件** | `templates/evaluation-report-template.md` | 43 | 2,002 | **零使用僵尸模板**，且约定目录与 Diátaxis 冲突 |
 | **测试套件** | `tests/test_goal_state_tracker.py` | 297 | 10,043 | 仅服务零使用脚本，构成纯粹的连带维护债 |
@@ -202,7 +202,7 @@
 | :---: | :--- | :--- | :--- |
 | **P1-1** | **收敛 9–10 个补丁编号为 5 个清晰逻辑阶段** | `SKILL.md`、`stage-progression-protocol.md`、`goal-plan-template.md` | 将 `P-1 / P0 / P0.5 / P1 / P2 / P3 / P3.5 / P4 / P5` 收敛为 **`Align`（对齐/选型）→ `Plan`（计划/定级）→ `Execute`（切片实现）→ `Verify`（集成/对抗终审）→ `Close`（归档）** 五主阶段，用三轨裁剪表声明子步骤启停，消除历史编号债 |
 | **P1-2** | **引入极薄「文件指针交接」脚本替代重型 tracker** | 新增约 40–60 行 Python 极薄脚本 `scripts/pack-handoff.py`（提供 `brief` 抽单任务块与 `review-pkg` 打包 `BASE..HEAD` 提交与 Diff）+ 精简单测 | 精准解决主调度上下文滚雪球痛点（`superpowers` 42k 字符教训），主调度与子智能体只传文件路径指针，避免 `HEAD~1` 丢提交 |
-| **P1-3** | **注入四项现代多智能体执行纪律** | [host-adapters.md](../../../skills/goal-loop/references/host-adapters.md) 与 [atomic-task-template.md](../../../skills/goal-loop/templates/atomic-task-template.md) | ①「先裁决不卡死（Rulings, not stalls）」+ 四类硬停边界 + 账本 `Ruling:` 记录；② 通用能力档位模型分层（低/中/高档，含「轮次成本优于单价」提示）；③ 同形小改动合批 + 严禁子执行器套娃自派审查；④ 垂直曳光弹切片（DAG）优先 |
+| **P1-3** | **注入四项现代多智能体执行纪律** | [host-adapters.md](../../../skills/goal-loop/references/host-adapters.md) 与 `skills/goal-loop/templates/atomic-task-template.md`（V4.0 已退役） | ①「先裁决不卡死（Rulings, not stalls）」+ 四类硬停边界 + 账本 `Ruling:` 记录；② 通用能力档位模型分层（低/中/高档，含「轮次成本优于单价」提示）；③ 同形小改动合批 + 严禁子执行器套娃自派审查；④ 垂直曳光弹切片（DAG）优先 |
 | **P1-4** | **对齐真实宿主原语并压缩冗余参考文案** | [host-adapters.md](../../../skills/goal-loop/references/host-adapters.md) | 替换虚构的 `create_goal` 为真实宿主能力族（步骤清单、隔离工作区子智能体、工作流编排），合并重叠段落 |
 
 #### P2：远期可选演进（待宿主 Hook 跨平台生态成熟后按需评估）

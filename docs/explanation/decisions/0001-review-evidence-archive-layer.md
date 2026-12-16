@@ -3,11 +3,16 @@
 > **ADR 控制元数据**
 > - **决策编号**: 0001
 > - **当前版本**: V1.0.0
-> - **当前状态**: Accepted
+> - **当前状态**: Superseded by [ADR-0006](./0006-high-agency-skills-v4.md)
+> - **文档状态**: Superseded
+> - **取代于**: 0006-high-agency-skills-v4.md
 > - **决策所有者**: 核心架构组
 > - **决议日期**: 2026-10-04
 > - **关联需求/RFC**: [RFC-0001 审查报告持久化归档契约](../../proposals/RFC-0001-review-report-archive.md)
 > - **关联审查凭据**: [审查归档索引](../../project/reviews/2026-10-04-review-report-archive/README.md)（四轮对抗审查全文）
+
+> [!IMPORTANT]
+> **决策演进声明**：本决策已被 [ADR-0006](./0006-high-agency-skills-v4.md)（2026-12-16，`dual-round-review` V4.0）取代。公共技能不再强制入库全文归档与正则/SHA256 机械门禁；历史 `docs/project/reviews/` 归档原位只读保留。正文按 Append-Only MADR 3.0 原则原样留存不改写。
 
 ---
 

@@ -1,4 +1,4 @@
-"""test_taste_designer_v2_surface.py — taste-driven-designer V2.0 表面契约与防回流测试。"""
+"""test_taste_designer_v2_surface.py — taste-driven-designer V2.1 表面契约与防回流测试。"""
 from __future__ import annotations
 
 import re
@@ -122,3 +122,15 @@ def test_frontmatter_stdlib_fallback_and_unquoted_colon_trap(monkeypatch):
     bad = "---\nname: taste-driven-designer\ndescription: Triggers: landing page\n---\n"
     with pytest.raises(AssertionError, match="unquoted colon"):
         _parse_frontmatter(bad)
+
+
+def test_v21_modes_and_optional_seed_contract():
+    skill = SKILL_MD.read_text(encoding="utf-8")
+    discover = DISCOVER.read_text(encoding="utf-8")
+    protocol = PROTOCOL.read_text(encoding="utf-8")
+
+    for name, text in (("SKILL.md", skill), ("discover-phase.md", discover), ("critic-loop-protocol.md", protocol)):
+        assert "Quick Polish" in text and "Art Direction" in text, f"{name} missing Quick Polish / Art Direction"
+    for name, text in (("SKILL.md", skill), ("discover-phase.md", discover)):
+        assert "可选" in text and "generate-seed.py" in text, f"{name} missing optional seed framing"
+        assert "开工必跑" not in text, f"{name} still mandates running generate-seed.py unconditionally"

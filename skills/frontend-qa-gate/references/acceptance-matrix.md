@@ -3,6 +3,13 @@
 > **唯一真相源（SSOT）**：本文件是前端产物运行时断言的唯一权威基线。每条断言须二值可判定并附步骤与磁盘证据；`taste-driven-designer` D2 自检仅作过程抽查，不替代本矩阵。
 > **边界**：仅测运行态浏览器产物；源码推理（hydration/竞态/派生状态）归 `dual-round-review`，视觉品味与 Gate C 创意放行归 `taste-driven-designer`。
 
+## 执行范围：Smoke vs Full
+
+| 范围 | 适用场景 | 断言集与门禁要求 |
+|---|---|---|
+| **Smoke（默认）** | 局部组件改动、常规 PR、单域迭代 | 从下方 Tier 1 抽取与改动直接相关的 **6–8 项核心断言**（如冷加载零错 `S1`、错态留输入 `S4`、键盘可达 `A3`、响应边界 `V1/V2` 等）；鼓励并行采集多视口与日志；校验传 `--min-assertions=4`（单域可加 `--no-domain-check`） |
+| **Full** | 整页交付、跨模块改造、发版前 | 完整运行下方全部 **23 项 Tier 1** 自动化阻断断言 + **4 项 Tier 2** `pending_human` 人工真机签收 |
+
 ---
 
 ## Tier 1 · Automated Block-Merge Assertions（共 23 项，无头探针取证）

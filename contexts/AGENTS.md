@@ -42,16 +42,16 @@
 ```
 
 ### 敏捷轻量通道 (Fast Path)
-- **适用场景**：单文件修改、局部 Bug 修复、单函数封装、纯文本或配置微调。此类改动**改完即交付**——执行 **Surgical Changes（精准修改）** 与 **Read-Modify-Verify（读-改-验）**，跑对应测试/类型检查至 `Exit Code 0` 并出示 diff；**不挂对抗审查**（`dual-round-review` 技能的「无需触发」已覆盖此类），杜绝流程空转与过度设计。
+- **适用场景**：目标清晰、范围可控的单文件或常规多文件修改、局部 Bug 修复、单函数封装、纯文本或配置微调。此类改动**改完即交付**——执行 **Surgical Changes（精准修改）** 与 **Read-Modify-Verify（读-改-验）**，跑对应测试/类型检查至 `Exit Code 0` 并出示 diff；**不挂对抗审查**（`dual-round-review` 技能的「无需触发」已覆盖此类），杜绝流程空转与过度设计。
 - **存量维护期故障修复**：保持既有契约不变时走 `goal-loop` 的 **Maintenance-Patch 通道**（3-Tries 熔断、修复前先复现、回归测试 + 定向单轮红队审查，L0/L1 为最低基线）；**不因涉及文件数而升级**，一旦需改公共契约即升级为 Heavy Path。
 
 ### 复合长程研发通道 (Heavy Path) ➔ `goal-loop`
-- **触发与判定**：跨越 2 个以上文件/模块、涉及全局数据流或核心重构、预期耗时超 10 分钟的长程任务。**任务生命周期阶段先于改动文件跨度判定**：存量维护任务只在需要改动公共契约时走本通道，不因涉及文件数升级。
-- **执行与治理**：**强制激活 `goal-loop` 技能**。严格遵循其三轨五主阶段状态机（Align ➔ Plan ➔ Execute ➔ Verify ➔ Close），严禁在主会话中凭单体上下文盲目铺开代码；计划文档按 `writing-plans` 规范命名（`YYYY-MM-DD-<feature-name>.md`）并归档至标准目录（推荐 `docs/project/plans/`），头部维护执行检查点（Active Checkpoint），交付后执行生命周期状态流转与归档；Align（原 P0）阶段以「产出需求确认文档」为唯一出口（澄清与收敛规程见 `clarification-protocol` 技能），不以「问完所有边界」为终止条件，剩余项以显式默认假设登记。
+- **触发与判定**：跨会话长程任务、涉及公共契约/持久化 Schema/核心架构变更，或高不确定性需求。目标清晰、边界可控的常规单文件或多文件修改留在 Fast Path；存量维护任务保持契约不变时走 Maintenance-Patch，仅在需改公共契约时升级本通道。
+- **执行与治理**：**强制激活 `goal-loop` 技能**。遵循其三轨五主阶段状态机（Align ➔ Plan ➔ Execute ➔ Verify ➔ Close），以单一计划文件 + 头部 `Active Checkpoint` 为唯一跨会话真相源（归档 `docs/project/plans/YYYY-MM-DD-<feature-name>.md`），严禁在主会话盲目铺开代码；Align 阶段通过 `clarification-protocol` 收敛需求与默认假设，取得 User Nod 后再推进。
 
 ### 交付准入与终审门禁 (Delivery Gate) ➔ `dual-round-review`
-- **触发条件**：核心架构改动、关键业务逻辑（鉴权/交易/并发/数据一致性等）、PR 合并前或重大版本交付前。
-- **审查铁律**：**强制激活 `dual-round-review` 技能**。必须派发独立子智能体执行第一轮红队穿透（R1）与第二轮架构师元审判（R2），**取得针对最新代码提交的 Zero Blockers（阻断项清零）终审裁决方可交付**。严禁仅凭主会话自验宣布完成。
+- **触发条件**：核心架构改动、公共契约变更、关键业务逻辑（鉴权/交易/并发/不可逆数据迁移等）、语义级规范重构或重大版本交付前。
+- **审查铁律**：**强制激活 `dual-round-review` 技能**执行**自适应隔离对抗审查**——默认派发独立上下文的 R1 自证红队（0 个 P0/P1 直接放行）；仅在 R1 报出争议性 P0/P1 阻断项或高危 Full 审查（核心架构/鉴权/交易/并发/数据迁移）时条件触发独立 R2 元架构师终审，**取得 Zero Blockers 裁决方可交付**，严禁主会话自审替代。
 
 ### 契约演进与文档治理 (Doc Governance) ➔ `doc-governance`
 - **触发条件**：新增/变更/废弃 API 契约、领域数据模型、平台业务规则、状态机或重大架构决策（MADR）。
@@ -73,13 +73,13 @@
 
 ### 工具链与环境防御 (Read-Modify-Verify)
 - **防御性调用规范 (Read-Modify-Verify)**：修改文件前必须主动读取确认其当前真实内容，禁止仅凭历史记忆覆盖；写入或构建后必须主动读取或检查状态码确认变更生效。
-- **环境与生态敬畏**：严格沿用项目既有的包管理器与构建生态（如 Node.js 的 pnpm/yarn/npm，Python 的 uv/poetry/pip 等），禁止擅自引入异构工具。
-  - 依赖安装优先采用隔离环境（如 `uv venv` 或 Python 虚拟环境）。
+- **并行工具批处理 (Parallel Batching)**：代码探索、事实检索与多路只读验证优先在单回合内并行发起独立工具调用，避免串行往返延迟。
+- **环境与生态敬畏**：严格沿用项目既有的包管理器与构建生态（Node.js 用 pnpm/yarn/npm，Python 用 uv/poetry/pip），禁止擅自引入异构工具；依赖安装优先采用隔离环境（如 `uv venv` 或虚拟环境）。
 
 ### 质量门槛 (Definition of Done)
 - [ ] 代码通过 Pre-Commit 自审（范围严格受控、零调试残留 `console.log`/`print`、无类型逃逸）。
 - [ ] 对应行为测试/单元测试全绿通过，静态类型检查与代码检查器零警告（Exit Code 0，严禁弱化断言迎合实现）。
-- [ ] 复合长程任务已取得 `dual-round-review` 的 Zero Blockers 裁决报告。
+- [ ] 复合长程任务已取得 `dual-round-review` 的 Zero Blockers 裁决。
 - [ ] 受影响的 API 契约、数据模型与架构文档已按规范同步更新。
 
 ---

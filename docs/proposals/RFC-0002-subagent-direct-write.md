@@ -2,7 +2,9 @@
 
 > **提案元数据**
 > - **标识**: RFC-202610-SUBAGENT-DIRECT-WRITE
-> - **当前状态**: Implemented
+> - **当前状态**: Superseded
+> - **文档状态**: Superseded
+> - **取代于**: ../explanation/decisions/0006-high-agency-skills-v4.md
 > - **发起人**: DSH AI Agent
 > - **设计所有者**: 核心架构组
 > - **当前版本**: V0.1.0
@@ -17,14 +19,15 @@
 
 > [!IMPORTANT]
 > **历史溯源备忘 (Archival Notice)**:
-> 本提案已于 2026-10-08 经**四轮对抗审查闭环**（R1 红队 → R2 元审判 → Delta R1 定向复核 → Delta R2 终审）取得 **🔴 0 阻断 ✅ 准予交付**（迭代收敛于 **2/3**，未触及 3/3 熔断），并结晶下沉至系统生产基线。
-> - 权威技能规程请查阅: [../../skills/dual-round-review/SKILL.md](../../skills/dual-round-review/SKILL.md)（步骤 1.6 交付凭据归档 · 写入通道与路径预授权）
-> - 核心架构决策请查阅: [../explanation/decisions/0002-subagent-direct-write-channel.md](../explanation/decisions/0002-subagent-direct-write-channel.md)
-> - 设计说明请查阅: [../explanation/architecture/dual-round-review-design.md](../explanation/architecture/dual-round-review-design.md)（V2.2.0）
-> - 审查凭据全文请查阅: [../project/reviews/2026-10-08-subagent-direct-write/README.md](../project/reviews/2026-10-08-subagent-direct-write/README.md)（四轮报告逐字直写归档）
+> 本提案曾于 2026-10-08 经四轮对抗审查闭环取得 **🔴 0 阻断 ✅ 准予交付**，并已于 **2026-12-16 随 [ADR-0006](../explanation/decisions/0006-high-agency-skills-v4.md)（高自治 V4.0 重构）在公共 `dual-round-review` 技能契约中被正式取代**：V4.0 退役了强制直写归档通道、SHA256 哈希核验与正则机械门禁，回归轻量交付；历史 `docs/project/reviews/` 归档保持只读 Write-Once 原貌不变。
+> - 接替决策请查阅: [ADR-0006](../explanation/decisions/0006-high-agency-skills-v4.md)
+> - 权威技能规程请查阅: [../../skills/dual-round-review/SKILL.md](../../skills/dual-round-review/SKILL.md)
+> - 历史架构决策请查阅: [../explanation/decisions/0002-subagent-direct-write-channel.md](../explanation/decisions/0002-subagent-direct-write-channel.md)
+> - 设计说明请查阅: [../explanation/architecture/dual-round-review-design.md](../explanation/architecture/dual-round-review-design.md)
+> - 审查凭据全文请查阅: [../project/reviews/2026-10-08-subagent-direct-write/README.md](../project/reviews/2026-10-08-subagent-direct-write/README.md)（历史四轮报告逐字直写归档）
 > - 遗留待办请查阅: [../project/backlog/index.md](../project/backlog/index.md)（BK-0011~BK-0015，源自 Delta R2 终审）
-> 本文件仅作为立项决策历史证据保留，**不再增量维护**。
-> - **目标版本/里程碑**: `dual-round-review` V2.2.0（子智能体直写通道）——**已交付**
+> 本文件仅作为立项决策历史证据原位保留，**不再增量维护**。
+> - **目标版本/里程碑**: `dual-round-review` V2.2.0（已由 V4.0.0 取代）
 
 ---
 

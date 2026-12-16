@@ -2,9 +2,9 @@
 
 > **文档控制信息**
 > - **文档标识**: CHANGELOG-CR-ARSENAL
-> - **当前版本**: V1.8.0
+> - **当前版本**: V1.9.0
 > - **文档状态**: Active
-> - **生效日期**: 2026-11-22
+> - **生效日期**: 2026-12-16
 > - **文档所有者**: 核心架构组
 
 ---
@@ -13,6 +13,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V1.9.0** | 2026-12-16 | AI Agent | 核心架构组 | 新增 2026-12-16「高自治 V4.0 重构（ADR-0006）：全仓公共技能与协作规范范式升级」记录 |
 | **V1.8.0** | 2026-11-24 | AI Agent | 王辉 | 新增 2026-11-24「Wave 3：`taste-driven-designer` 与 `frontend-qa-gate` V2.0 瘦身与真实证据化升级」记录 |
 | **V1.7.0** | 2026-11-24 | AI Agent | 王辉 | 新增 2026-11-24「Wave 2C：`doc-governance` V3.0 三刀切割与公私物理分离」记录（ADR-0005） |
 | **V1.6.0** | 2026-11-24 | AI Agent | 王辉 | 新增 2026-11-24「Wave 2B：`dual-round-review` V3.0 瘦身与现代化升级」记录 |
@@ -25,6 +26,25 @@
 本文件记录**已交付**的成果。进行中的工作在 [backlog](./backlog/index.md)，逐日过程在 git log。
 
 格式参照 Keep a Changelog，按交付单元聚合（不按提交逐条罗列）。
+
+## [2026-12-16] 高自治 V4.0 重构：公共技能、协作规范与治理体系范式升级
+
+### 决策与移除
+
+- **[ADR-0006](../explanation/decisions/0006-high-agency-skills-v4.md)**：针对高推理、原生并行工具调用、超长上下文与 Orchestrator–Worker 分层时代，确立高自治 V4.0 架构裁决，破解早期防御性脚手架演变为「拐杖变牢笼（Crutch → Cage）」与过度服从税的问题。
+- **`dual-round-review` 正则/SHA256 归档官僚链退役**：物理移除 `scripts/check-review-report.py/.sh`、`scripts/prepare-review-context.py/.sh`、3 份刚性报告/索引模板与 3 套旧测试（合计 ~2,900 行）；[RFC-0001](../proposals/RFC-0001-review-report-archive.md) 与 [RFC-0002](../proposals/RFC-0002-subagent-direct-write.md) 原位流转为 `Superseded`，历史 `docs/project/reviews/` 保持只读 Write-Once 原貌不变。
+- **`goal-loop` 冗余资产退役**：移除 `references/optional-skill-dependencies.md` 与 `templates/atomic-task-template.md`，废除并行 `dispatch-ledger.md` 与开工前强制后端确认问卷。
+
+### 重构与升级
+
+- **`dual-round-review` V4.0**：升级为**自适应隔离对抗审查**——默认派发独立上下文且可并行只读自证的 R1 红队（0 个 P0/P1 直接放行），仅在争议 P0/P1 或高危 Full 审查触发 R2 元架构师；引入 **Causal Scope（因果归属边界）** 替代机械 ±5–10 行邻近锁；回归零文书税轻量交付面，并新建 `tests/test_v4_surface_contract.py`。
+- **`goal-loop` V4.0**：抬升 Heavy Path 触发门槛（跨会话/公共契约/核心架构/高不确定性，不再因清晰 2–5 文件改动机械升级）；压缩为 **6 条工程不变量**、单计划 + `Active Checkpoint` 唯一真相源、垂直切片交付、自动宿主最优隔离后端与 `高推理档`/`高速执行档` 两档路由。
+- **外围技能高自治校准**：`frontend-qa-gate` V2.1 新增 **Smoke（默认 6–8 项并行采集，`--min-assertions=4`）vs Full（23+4 发版全量）** 双范围；`taste-driven-designer` V2.1 新增 **Quick Polish（默认 1–2 轮快收敛）vs Art Direction** 双模式并将 `generate-seed.py` 定位为可选创意破冰脚本；`doc-governance` V3.1 提炼三大务实支柱并明确 Diátaxis 尺度边界（不强拆中小仓单页文档）。
+- **两级协作规范校准**：更新 `contexts/AGENTS.md`（严守 ≤98 行，抬升 Heavy 门槛、对齐 V4.0 自适应审查并新增并行工具批处理纪律）与仓库根 `AGENTS.md`（严守 ≤60 行，允许主智能体直接执行 1–2 文件清晰精准微调，坚守 Reviewer ≠ Author 隔离与 Zero-Trust 验收）。
+
+### 文档与索引同步
+
+- 同步升级 5 份技能架构设计书（`dual-round-review-design.md` V4.0.0、`goal-loop-design.md` V4.0.0、`doc-governance-design.md` V3.1.0、`frontend-qa-gate-design.md` V2.1.0、`taste-driven-designer-design.md` V2.1.0），修复 `2026-11-23-goal-loop-architecture-evaluation.md` 与 `goal-loop-design.md` 4 处退役文件断链，同步更新 [GOVERNANCE.md](../GOVERNANCE.md)（V2.1.0）、[docs/index.md](../index.md)（V1.54.0）、`README.md` 并登记 [实施计划](./plans/2026-12-16-high-agency-skills-v4.md)。
 
 ## [2026-11-24] Wave 3：taste-driven-designer 与 frontend-qa-gate V2.0 瘦身与真实证据化升级
 

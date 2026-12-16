@@ -13,7 +13,7 @@ taste-driven-designer D1-D3  →  frontend-qa-gate  →  dual-round-review
        (品味与方向)            (运行时产物门禁)          (代码正确性)
 ```
 
-本技能是前端产物五域运行时断言的**唯一真相源（SSOT）**，以 **双轨门禁（Tier 1 自动化阻断 + Tier 2 人工真机签收）** + **现代探针编排** + **磁盘证据 JSON 机械门禁**，破除无头环境 100% `BLOCKED` 死锁。
+本技能是前端产物五域运行时断言的**唯一真相源（SSOT）**，以 **双范围执行（Smoke 默认 / Full 全量）** + **双轨门禁（Tier 1 自动化阻断 + Tier 2 人工真机签收）** + **现代探针编排** + **磁盘证据 JSON 机械门禁**，兼顾常规 PR 效率与发版可靠性，破除无头环境 100% `BLOCKED` 死锁。
 
 ---
 
@@ -37,7 +37,16 @@ taste-driven-designer D1-D3  →  frontend-qa-gate  →  dual-round-review
 
 ---
 
-## 双轨门禁与执行流程
+## 执行范围、双轨门禁与流程
+
+### 执行范围（默认 Smoke，按需升级 Full）
+
+| 范围 | 适用场景 | 核心动作与门禁参数 |
+|---|---|---|
+| **Smoke（默认）** | 局部组件修改、常规 PR | 聚焦与本次改动直接相关的 **6–8 项核心断言**（如冷加载零错 `S1`、核心交互/错态 `S4`、键盘可达 `A3`、响应边界 `V1/V2` 等），鼓励并行采集多视口与日志；校验传 `--min-assertions=4`（单域局部改可加 `--no-domain-check`） |
+| **Full** | 整页交付、跨模块改造、发版前 | 完整运行 Tier 1 全部 **23 项** + Tier 2 **4 项** `pending_human` 人工真机签收 |
+
+### 双轨门禁
 
 | 轨道 | 覆盖域 | 门禁语义 |
 |---|---|---|
@@ -45,12 +54,15 @@ taste-driven-designer D1-D3  →  frontend-qa-gate  →  dual-round-review
 | **Tier 2 · 人类与真机** | `H-A5` · `H-V4/V5` · `H-V6` · `H-B1/B2` | 记入 `human_signoff`（`pending_human`）交人类签收，不阻断 Tier 1 `PASS` |
 
 ```text
-Q1  确认 URL/commit 与基线，按 probe-orchestration.md 选探针（chrome-devtools-mcp / agent-browser / Playwright）
-Q2  执行 Tier 1 23 项断言，截图与日志落盘并生成 qa-evidence.json（Schema v2）；Tier 2 记入 human_signoff
+Q1  确认 URL/commit 与范围（默认 Smoke；整页/发版前用 Full），按 probe-orchestration.md 选探针
+Q2  按范围执行 Tier 1（Smoke 聚焦 6–8 项并鼓励并行采集；Full 跑满 23 项 + Tier 2 4 项 pending_human），落盘生成 qa-evidence.json
 Q3  运行机械门禁校验证据文件、魔数与结论一致性：
     SKILL_DIR="<frontend-qa-gate 技能实际所在目录>"
-    python3 "$SKILL_DIR/scripts/check-qa-report.py" <qa-evidence.json> --require-verdict=PASS
-Q4  生成人类摘要（qa-summary-template.md）；缺陷按 regression-routing.md 分流；人类完成 Tier 2 签收
+    # Smoke（单域局部改可附加 --no-domain-check）：
+    python3 "$SKILL_DIR/scripts/check-qa-report.py" <qa-evidence.json> --require-verdict=PASS --min-assertions=4
+    # Full（整页/发版前，覆盖四域全量 23 项）：
+    python3 "$SKILL_DIR/scripts/check-qa-report.py" <qa-evidence.json> --require-verdict=PASS --min-assertions=23
+Q4  生成人类摘要（qa-summary-template.md）；缺陷按 regression-routing.md 分流；Full 交付由人类完成 Tier 2 签收
 ```
 
 ---

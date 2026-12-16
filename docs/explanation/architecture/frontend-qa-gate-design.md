@@ -2,13 +2,13 @@
 
 > **文档控制信息**
 > - **文档标识**: SKILL-QA-FRONTEND-GATE-2026
-> - **当前版本**: V2.0.0 (V2.0 双轨实采化升级：拆分 Tier 1 自动化 23 项阻断门禁与 Tier 2 4 项人工/真机签收清单，引入现代探针编排协议与 Schema v2 Fail-Closed 真实磁盘证据 JSON 门禁，正式确立五域运行时断言 SSOT 归位)
+> - **当前版本**: V2.1.0 (高自治 V2.1 升级：新增 Smoke 默认与 Full 发版双执行范围，鼓励并行探针采集，兼顾常规 PR 效率与全量发版门禁)
 > - **文档状态**: Active
 > - **文档所有者**: 核心架构组
-> - **生效日期**: 2026-11-24
+> - **生效日期**: 2026-12-16
 > - **技能入口**: [skills/frontend-qa-gate/SKILL.md](../../../skills/frontend-qa-gate/SKILL.md)
 > - **理论基准**: [《前端开发转向 AI Coding 的常见问题全景：研究证据、风险分层与验收清单》](../../reference/articles/ai-coding-frontend-common-problems.md)（kejun，2026-09-20 修订版）
-> - **评估与调研依据**: [架构重构评估报告](../analysis/2026-11-23-frontend-qa-gate-architecture-evaluation.md) · [同类前沿调研报告](../analysis/2026-11-23-frontend-qa-gate-peer-research.md) · [Wave 3 实施计划](../../project/plans/2026-11-24-wave3-frontend-skills-v2.md)
+> - **评估与调研依据**: [ADR-0006 高自治 V4.0 裁决](../decisions/0006-high-agency-skills-v4.md) · [架构重构评估报告](../analysis/2026-11-23-frontend-qa-gate-architecture-evaluation.md) · [同类前沿调研报告](../analysis/2026-11-23-frontend-qa-gate-peer-research.md) · [Wave 3 实施计划](../../project/plans/2026-11-24-wave3-frontend-skills-v2.md)
 > - **核心契约锚点**: [acceptance-matrix.md](../../../skills/frontend-qa-gate/references/acceptance-matrix.md)（五域运行时断言 SSOT）、[regression-routing.md](../../../skills/frontend-qa-gate/references/regression-routing.md)
 
 ---
@@ -17,6 +17,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V2.1.0** | 2026-12-16 | AI Agent | 核心架构组 | 高自治 V2.1 升级（[ADR-0006](../decisions/0006-high-agency-skills-v4.md)）：引入 **Smoke（默认）vs Full（发版/整页）**双执行范围，常规局部 PR 聚焦 6–8 项核心断言并鼓励并行采集（`--min-assertions=4`，单域局部改可附加 `--no-domain-check`），整页与发版前维持 Tier 1 全量 23 项 + Tier 2 4 项 `pending_human` |
 | **V2.0.0** | 2026-11-24 | AI Agent | 核心架构组 | V2.0 实采化升级：拆分 **Tier 1（23 项自动化阻断）+ Tier 2（4 项 `pending_human` 人工/真机签收）**双轨门禁破除无头死锁，移除越界 `S9`；新增 `references/probe-orchestration.md` 现代探针编排；废弃中文 Markdown 正则校验器、兼容壳与重型手工模板，重铸 Schema v2 Fail-Closed 真实磁盘证据 JSON 门禁 `check-qa-report.py`；确立 `acceptance-matrix.md` 为五域断言唯一真相源 |
 | **V1.0.0** | 2026-09-21 | AI Agent | 核心架构组 | 首版：以 kejun 文献六类风险与「风险分层」「十条防御清单」为需求源，确立五域 31 条产物断言、PASS/FAIL/BLOCKED 三态与缺陷回流路由 |
 
@@ -68,8 +69,11 @@ flowchart LR
     R --> S["人类签收<br/>合并放行 + Tier 2 人工/真机核验"]
 ```
 
-**双轨放行语义**：
-- **Tier 1 自动化阻断门禁**：覆盖 23 项可由无头浏览器与构建脚本验证的运行时断言。只有 Tier 1 全部通过且真实磁盘证据经过 `check-qa-report.py --require-verdict=PASS` 校验退出码为 `0` 时，才允许流转至 `dual-round-review`；`FAIL` 按回流路由修复重验，`BLOCKED`（宿主连基本无头浏览能力或目标地址均不可达）须停机上报。
+**双范围执行与双轨放行语义（V2.1.0）**：
+- **执行范围分层**：
+  - **Smoke（默认）**：面向局部组件修改与常规 PR，聚焦与本次变更直接相关的 **6–8 项核心断言**（如冷加载零错 `S1`、核心交互/错态 `S4`、键盘可达 `A3`、响应边界 `V1/V2`），鼓励并行采集多视口截图与运行时日志；机械门禁使用 `--min-assertions=4`（单域局部改动可附加 `--no-domain-check`）；
+  - **Full（全量发版）**：面向整页交付、跨模块改造与发版前门禁，完整运行 Tier 1 全部 **23 项**（`--min-assertions=23`）并附带 Tier 2 **4 项** `pending_human` 真机/读屏签收清单。
+- **Tier 1 自动化阻断门禁**：覆盖 23 项可由无头浏览器与构建脚本验证的运行时断言。所选范围（Smoke 或 Full）断言全部通过且真实磁盘证据经过 `check-qa-report.py --require-verdict=PASS` 校验退出码为 `0` 时，才允许流转至 `dual-round-review`；`FAIL` 按回流路由修复重验，`BLOCKED`（宿主连基本无头浏览能力或目标地址均不可达）须停机上报。
 - **Tier 2 人工/真机签收清单**：覆盖 4 项无头环境物理不可达的真机/读屏体验项。在自动化交付阶段统一标注为 `pending_human` 并附入人类可读摘要，**不阻断自动化验证进入后续代码终审，也不得伪造为自动化 `PASS`**，由人类在真机发布前最终签收。
 
 ---

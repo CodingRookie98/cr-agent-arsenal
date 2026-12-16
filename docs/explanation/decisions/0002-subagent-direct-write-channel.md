@@ -3,11 +3,16 @@
 > **ADR 控制元数据**
 > - **决策编号**: 0002
 > - **当前版本**: V1.0.0
-> - **当前状态**: Accepted
+> - **当前状态**: Superseded by [ADR-0006](./0006-high-agency-skills-v4.md)
+> - **文档状态**: Superseded
+> - **取代于**: 0006-high-agency-skills-v4.md
 > - **决策所有者**: 核心架构组
 > - **决议日期**: 2026-10-08
 > - **关联需求/RFC**: [RFC-0002 子智能体直写契约](../../proposals/RFC-0002-subagent-direct-write.md)
 > - **关联审查凭据**: [审查归档索引](../../project/reviews/2026-10-08-subagent-direct-write/README.md)
+
+> [!IMPORTANT]
+> **决策演进声明**：本决策已被 [ADR-0006](./0006-high-agency-skills-v4.md)（2026-12-16，`dual-round-review` V4.0）取代。公共技能已退役子智能体直写预授权路径、64 位 SHA256 复算与写入形态台账；正文按 Append-Only MADR 3.0 原则原样留存不改写。
 
 ---
 

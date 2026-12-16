@@ -2,10 +2,10 @@
 
 > **文档控制信息**
 > - **文档标识**: CR-PUB-DOCS-GOV-2026
-> - **当前版本**: V2.0.0
+> - **当前版本**: V2.1.0
 > - **文档状态**: Active
 > - **维护负责人**: 核心架构组
-> - **生效日期**: 2026-10-20
+> - **生效日期**: 2026-12-16
 
 ---
 
@@ -13,6 +13,7 @@
 
 | 版本号 | 修订日期 | 修订人 | 审核人 | 修订描述 |
 | :--- | :--- | :--- | :--- | :--- |
+| **V2.1.0** | 2026-12-16 | AI Agent | 核心架构组 | **高自治 V4.0 口径对齐（ADR-0006）**：更新 §4.1 `docs/project/reviews/**` 说明为历史只读 Write-Once 归档（RFC-0001/0002 已由 ADR-0006 取代，`dual-round-review` V4.0 默认轻量输出，不再强制入库全文归档与机械门禁校验） |
 | **V2.0.0** | 2026-11-24 | AI Agent | 王辉 | **Wave 2C 三刀切割公私分离（ADR-0005）**：§2 移除 `llms.txt`/`_llms/` 与托管索引脚本约定；§3 拆分为公共技能与本仓私有门禁/待办工具三层；§4 废除修订表、真值轴重钉与机器地图一致阻断，保留状态机、体量上限与凭据/文献/待办豁免 |
 | **V1.11.2** | 2026-11-23 | DSH AI Agent | 王辉 | **目录拓扑与现状对齐**：补 `_llms/`、`AGENTS.md`、`plans/`、`reviews/`；`backlog.md` → 形态 B `backlog/`；how-to/reference 按实际文件与目录更新，删除未落地示例条目 |
 | **V1.11.1** | 2026-11-22 | DSH AI Agent | 王辉 | **红队 B 项收口**：补充真值轴 `--staged`、体量门禁边界与 `reference/articles` 豁免、可回答性 GAP 口径细化 |
@@ -125,7 +126,7 @@ docs/
 
 | 范围 | 豁免项 | 理由与约束 |
 | :--- | :--- | :--- |
-| **`docs/project/reviews/**`** | 断链扫描（`--exclude project/reviews`）、体量三指标、状态机、控制头（G-20） | **Write-Once 交付凭据归档**（RFC-0001）：报告逐字原文落盘以保护 SHA256 指纹，不得改写；归档索引 `README.md` 的结构化字段由 `dual-round-review` 的 `check-review-report.py` 校验，其控制头与清单链接属可读性约定。 |
+| **`docs/project/reviews/**`** | 断链扫描（`--exclude project/reviews`）、体量三指标、状态机、控制头（G-20） | **历史 Write-Once 交付凭据归档**（原 RFC-0001/0002 已由 [ADR-0006](./explanation/decisions/0006-high-agency-skills-v4.md) 取代）：既有归档目录保持只读原貌以保护历史审计记录；`dual-round-review` V4.0 默认轻量输出，不再强制要求新交付入库全文归档或运行哈希机械校验。 |
 | **`docs/reference/articles/**`** | 体量三指标（RFC-0008）、控制头（G-20） | 外部权威文献逐字转载，原文结构与篇幅不可人为裁切或注入控制头。 |
 | **`docs/project/backlog/**`** | 文档三态状态机（RFC-0007）、G-20 标准控制头 | 卡片使用 YAML frontmatter 的生命周期 `status`（`planned`/`in-progress`/`completed`），与文档三态正交。 |
 | **`docs/AGENTS.md`** | G-20 标准控制头、RFC-0008 体量上限 | 路由规则文件受专属 `≤30 行` 与必需小节（`读取顺序`、`硬约束`）守卫；**断链扫描仍覆盖它**。 |

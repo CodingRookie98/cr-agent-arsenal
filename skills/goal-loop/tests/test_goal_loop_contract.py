@@ -1,4 +1,4 @@
-"""test_goal_loop_contract.py — goal-loop V3.0 交接脚本行为单测与轻量表面哨兵。"""
+"""test_goal_loop_contract.py — goal-loop V4.0 交接脚本行为单测与表面哨兵。"""
 from __future__ import annotations
 
 import importlib.util
@@ -158,18 +158,23 @@ def test_review_pkg_rejects_invalid_ref_and_non_repo(tmp_path: Path):
 
 
 def test_skill_frontmatter_fences_and_core_surface():
-    meta = _parse_frontmatter(SKILL_MD.read_text(encoding="utf-8"))
+    skill_text = SKILL_MD.read_text(encoding="utf-8")
+    meta = _parse_frontmatter(skill_text)
     assert meta.get("name") == SKILL_DIR.name == "goal-loop" and str(meta.get("license", "")).strip().upper() == "MIT"
     desc = meta.get("description", "")
-    assert isinstance(desc, str) and desc.strip() and len(desc) <= 500, f"description 非法或超 500 字符: {len(desc)}"
+    assert isinstance(desc, str) and desc.strip() and len(desc) <= 400, f"description 非法或超 400 字符: {len(desc)}"
+    line_count = len(skill_text.splitlines())
+    byte_size = len(skill_text.encode("utf-8"))
+    assert line_count <= 80, f"SKILL.md 超过 80 行上限: {line_count}"
+    assert byte_size <= 7 * 1024, f"SKILL.md 超过 7 KB 上限: {byte_size}"
     for path in sorted(p for p in SKILL_DIR.rglob("*.md") if "__pycache__" not in str(p)):
         assert _fences_balanced(path.read_text(encoding="utf-8")), f"围栏未闭合: {path.relative_to(SKILL_DIR)}"
-    skill_text = SKILL_MD.read_text(encoding="utf-8")
     for stage in ("Align", "Plan", "Execute", "Verify", "Close"):
         assert stage in skill_text, f"SKILL.md 缺少核心阶段声明: {stage}"
     assert "scripts/pack-handoff.py" in skill_text and PACK_SCRIPT.is_file()
-    opt_text = (SKILL_DIR / "references" / "optional-skill-dependencies.md").read_text(encoding="utf-8")
-    assert "不提问" in opt_text and "不得伪称已激活" in opt_text and (SKILL_DIR / "templates" / "goal-plan-template.md").is_file()
+    assert PLAN_TEMPLATE.is_file()
+    assert not (SKILL_DIR / "references" / "optional-skill-dependencies.md").exists(), "已退役文件不应存在: optional-skill-dependencies.md"
+    assert not (SKILL_DIR / "templates" / "atomic-task-template.md").exists(), "已退役文件不应存在: atomic-task-template.md"
 
 
 def test_brief_extracts_all_official_template_tasks_and_utf8_on_gbk():
@@ -270,6 +275,16 @@ def test_retired_and_corrupted_tokens_do_not_regress():
         "docs/design/",
         "docs/adr/",
         "阶段 3.5",
+        "dispatch-ledger",
+        "optional-skill-dependencies",
+        "atomic-task-template",
+        "2~5 分钟",
+        "obra/superpowers",
+        "mattpocock/skills",
+        "Gemini",
+        "DeepSeek",
+        "Claude",
+        "GPT-",
     )
     for path in (SKILL_MD, *sorted((SKILL_DIR / "references").glob("*.md")), *sorted((SKILL_DIR / "templates").glob("*.md"))):
         text = path.read_text(encoding="utf-8")
