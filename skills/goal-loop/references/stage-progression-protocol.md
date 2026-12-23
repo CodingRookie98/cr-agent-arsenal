@@ -37,8 +37,8 @@
 
 ### 阶段 2：`Plan` — 实施方案、测试定级与垂直切片 DAG（三轨按需详略）
 
-1. 按 [goal-plan-template.md](../templates/goal-plan-template.md) 创建 `docs/project/plans/YYYY-MM-DD-<feature>.md`，初始化 `Active Checkpoint` 与需求方验收口径（Acceptance Criteria）。
-2. 按 [testing-decision-matrix.md](testing-decision-matrix.md) 输出《测试策略裁定书》（风险定级、L0–L3 精确命令与豁免理由）。
+1. 按 [goal-plan-template.md](../templates/goal-plan-template.md) 创建 `docs/project/plans/YYYY-MM-DD-<feature>.md`，初始化 `Active Checkpoint` 与需求方验收口径（Acceptance Criteria）；承接 `Align` 已决台账与默认假设，**禁止回头重复采访已决需求**。
+2. 按 [testing-decision-matrix.md](testing-decision-matrix.md) 输出《测试策略裁定书》（先识别模块最小可测边界 **Test Seams**，再定风险级别、L0–L3 精确命令与豁免理由）。
 3. **垂直切片自治（Vertical Slice Autonomy）**：按端到端可编译、可独立行为验证的**垂直切片**拆解并标注 DAG 依赖（不按技术层水平切碎，不机械拆成细碎步骤）；每个切片的交接契约遵循 [host-adapters.md](host-adapters.md) 的垂直切片交接规约（Maintenance-Patch 豁免重型拆解）。
 - **准出门禁**：验收口径明确、测试裁定书与 `- [ ]` 切片清单齐备。
 
@@ -48,7 +48,7 @@
 2. **务实验证优先（Pragmatic Verification-First）**：
    - `Maintenance-Patch` 与纯算法/状态机逻辑：**严格 Red → Green → Refactor**（先写必败单测，再写最简实现）；
    - 架构探索、UI 交互与跨模块重构：允许先落地端到端垂直切片，再以裁定 L0/L1 测试完成行为验证，避免伪单测空转。
-3. **验真与原子提交**：每切片运行裁定 L0/L1 至 Exit Code 0 后使用 Conventional Commits 原子提交；主调度独立复核 `git diff` 与命令结果后再更新计划复选框与 `Active Checkpoint`。
+3. **新鲜验真与原子提交（Fresh Verification）**：任何编辑（含末次微调）后既有的“全绿”记录立即作废——必须重新实跑裁定 L0/L1 并核验完整输出与 Exit Code 0，严禁凭记忆推断通过；验证通过后使用 Conventional Commits 原子提交，主调度独立复核 `git diff` 与命令结果后再更新计划复选框与 `Active Checkpoint`。
 
 ### 阶段 4：`Verify` — 集成构建、前端条件验收与自适应隔离终审
 

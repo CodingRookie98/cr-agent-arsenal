@@ -23,7 +23,7 @@
 1. **目标与完成判据（Goal & Done）**：切片要交付的端到端可观察行为及边界；
 2. **契约不变量（Contract Invariants）**：不可破坏的对外签名、数据约束、兼容性底线与非目标项；
 3. **相关模块指针（Module Pointers）**：入口源码、契约定义与测试路径指针（大任务可选 `scripts/pack-handoff.py brief` 打包传路径）；
-4. **精确验收命令（Verification Command）**：子智能体必须实跑至 Exit Code 0 的 L0/L1 命令；
+4. **精确验收命令（Verification Command）**：子智能体在末次编辑后必须新鲜重跑至 Exit Code 0 的 L0/L1 命令（任何改动都会使先前的通过记录失效）；
 5. **作用域护栏与遇阻边界（Scope & Obstacle Guardrails）**：允许改动的文件边界；**方法遇阻时可在边界内换实现路径，严禁未经主调度同意擅自降级或替换原定交付结果**；局部障碍不影响其余无依赖子项时，完成其余部分并如实回传未完成项及原因；严禁改写计划复选框、严禁私自再派审查员、严禁破坏性 Git 与运行时向人类提问（未决决策须在派发前给出或转为显式默认假设）。
 
 **标准派发提示词骨架**（按需裁剪，保持自包含）：
@@ -33,7 +33,7 @@ You are an isolated execution subagent (no parent chat history). Complete the ve
 - **Goal & Done**: [端到端行为与完成判据]
 - **Contract Invariants**: [不可破坏的签名/约束/非目标]
 - **Module Pointers**: [入口、契约、测试路径；用并行只读工具直接核验最新源码]
-- **Verification**: `[必须实跑至 Exit Code 0 的精确命令]`
+- **Verification**: `[必须实跑至 Exit Code 0 的精确命令]` (re-run fresh after your final edit and check full output; prior green runs are invalidated by any edit)
 - **Guardrails**: Only edit `[允许路径]` (plus optional long-log output at `.goal-loop/logs/<task-id>.log`). If your chosen method hits a blocker, try another approach within scope — NEVER silently downgrade or substitute the requested outcome. If blocked on part of the slice, finish independent parts and report `partial` with blockers. Do not edit plan checkboxes, run destructive git, spawn reviewers, or ask the user mid-run (return `partial`/`blocked` to the orchestrator instead).
 - **Return Contract**: Output ONLY the compressed 4-field summary (`status`, `changed_files`, `tests_run`, `risks`); omit raw trial logs (if needed, write long logs to `.goal-loop/logs/<task-id>.log` and pass the path).
 ````

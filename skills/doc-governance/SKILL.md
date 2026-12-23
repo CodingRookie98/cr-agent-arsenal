@@ -18,6 +18,7 @@ license: MIT
 1. **目录与组织尺度**：若宿仓已有明确的文档目录（如 `docs/guides/`、`docs/api/`、`mkdocs.yml`）或根索引，直接沿用宿仓拓扑。**Diátaxis 四象限是 0-to-1 新建或大型知识库的推荐组织方式**，而非中小仓库的学术纯洁性教条——**切勿为了分类学纯洁，把一份清晰的 1 页文档硬拆成 4 个象限文件**。
 2. **语言与命名习惯**：继承宿仓既有的正文语言与文件命名风格（见 [language-naming-conventions.md](references/language-naming-conventions.md)）。
 3. **工具链与 Git 原生历史**：版本演进与变更溯源优先依赖 Git 原生历史（`git log` / `git diff` / `CHANGELOG.md`）与宿仓 Issue 平台，不强加手写版本号或修订历史表。若宿仓已配置 `lychee`、`markdownlint-cli2`、`vale` 或 `mkdocs build --strict` 等检查器，优先运行既有工具。
+4. **面向 Agent 的文档双预算**：编写 `AGENTS.md`、`SKILL.md` 等供智能体读取的规范文档时，同时严控**上下文负载与人类维护负载**——默认做减法，不解释模型已内化的常识，核心硬约束用直白陈述句置顶。
 
 ---
 

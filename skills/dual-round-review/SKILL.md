@@ -43,6 +43,10 @@ license: MIT
    - 🟡 **Suggestion (P2/P3，含无关历史债)**：记入待办，准予放行。
    - ⚪ **Dismissed**：附 `file:line` 反证据丢弃，无需改代码。
 
+## 接收外部审查反馈 (Receiving Review Feedback)
+
+收到人类或外部 PR Review 意见时，坚持**技术实证优先于迎合**：先完整通读反馈，严禁演戏式附和（如“你说得太对了”）直接盲改；对照仓库代码与上下游调用链逐条核验——确实成立则最小精准修复，若与既有架构、上游防御或代码实证冲突则附 `file:line` 证据客观反驳并请裁决。
+
 ## 参考导航 (References & Examples)
 
 - **裁决标准与失败模式**：[verdict-rubric.md](references/verdict-rubric.md)（分级与因果归属边界）· [failure-modes-catalog.md](references/failure-modes-catalog.md)（12 类编码与审查失败模式）
