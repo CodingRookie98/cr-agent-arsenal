@@ -2,57 +2,20 @@
   "skills": [
     {
       "source": "https://github.com/obra/superpowers",
-      "mode": "all",
+      "mode": "names",
       "names": [
-        "brainstorming",
-        "dispatching-parallel-agents",
-        "executing-plans",
-        "finishing-a-development-branch",
-        "receiving-code-review",
-        "requesting-code-review",
-        "subagent-driven-development",
         "systematic-debugging",
-        "test-driven-development",
-        "using-git-worktrees",
-        "using-superpowers",
-        "verification-before-completion",
-        "writing-plans",
-        "writing-skills"
+        "test-driven-development"
       ]
     },
     {
       "source": "https://github.com/mattpocock/skills",
-      "mode": "all",
+      "mode": "names",
       "names": [
-        "ask-matt",
-        "code-review",
-        "codebase-design",
-        "diagnosing-bugs",
-        "domain-modeling",
-        "git-guardrails-claude-code",
-        "grill-me",
-        "grill-with-docs",
-        "grilling",
-        "handoff",
-        "implement",
         "improve-codebase-architecture",
-        "migrate-to-shoehorn",
-        "prototype",
-        "research",
+        "domain-modeling",
         "resolving-merge-conflicts",
-        "scaffold-exercises",
-        "setup-matt-pocock-skills",
-        "setup-pre-commit",
-        "tdd",
-        "teach",
-        "to-questionnaire",
-        "to-spec",
-        "to-tickets",
-        "triage",
-        "wait-what",
-        "wayfinder",
-        "wizard",
-        "writing-for-agents"
+        "setup-pre-commit"
       ]
     },
     {
