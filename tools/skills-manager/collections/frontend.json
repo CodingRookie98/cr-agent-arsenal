@@ -41,7 +41,7 @@
     },
     {
       "source": "https://github.com/shadcn/ui",
-      "mode": "all",
+      "mode": "names",
       "names": [
         "shadcn"
       ]
@@ -58,6 +58,13 @@
       "mode": "names",
       "names": [
         "design-taste-frontend"
+      ]
+    },
+    {
+      "source": "https://github.com/emilkowalski/skills",
+      "mode": "names",
+      "names": [
+        "emil-design-eng"
       ]
     }
   ]
