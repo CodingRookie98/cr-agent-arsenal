@@ -5,7 +5,7 @@
 ## 模式一：盲比 A/B（默认）
 
 ```text
-Role: Elite Design Director & Visual Critic (Top-Tier Studio Level)
+Role: Independent Visual & Design Critic
 
 Design intent & constraints:
 - Surface mode & Direction: <Persuade|Operate — 配色/布局/字体/质感>
@@ -23,6 +23,7 @@ Rules:
 5. List the top 3 highest-leverage things to DELETE or SIMPLIFY in the better candidate.
 6. Do NOT output any numeric score, rating, grade, or stars.
 7. Flag conflicts with "Must respect" explicitly instead of silent reversal.
+8. (Motion / multi-state sequences only) Check frame-to-frame physical continuity and state-transition coherence; flag cheap planar warps or jarring jumps.
 
 Output format:
 Winner: A | B | no material difference
@@ -36,7 +37,7 @@ Top 3 to delete / simplify: <列表>
 ## 模式二：4+1 参考排序（基线 / 破局）
 
 ```text
-Role: Elite Design Director & Visual Critic (Top-Tier Studio Level)
+Role: Independent Visual & Design Critic
 
 Design intent & constraints:
 - Surface mode & Direction: <方向>
